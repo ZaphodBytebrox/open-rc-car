@@ -71,10 +71,10 @@ Diese Werte werden in Fusion als Benutzerparameter angelegt und können später 
 | `radstand` | 266 mm (Tamiya TT-02B 58568, Specifications) |
 | `spurbreite` | 208 mm hinten (Radmitte zu Radmitte, Tamiya TT-02B 58568) |
 | `spurbreite_v` | 217 mm vorne (Radmitte zu Radmitte, Tamiya TT-02B 58568) |
-| `rad_durchmesser` | 82 mm (Räder aus dem TT-02B-Bausatz; Breite 32 mm vorne, 41 mm hinten) |
+| `rad_durchmesser` | 83 mm (Räder aus dem TT-02B-Bausatz, gemessen 2026-12-10; Breite 31 mm vorne, 39 mm hinten; Tamiya nennt 82 × 32 / 41 mm) |
 | `radmitnehmer` | 12 mm Sechskant |
 | `bodenfreiheit` | 25 mm |
-| `federweg` | 35 mm vorläufig (Anleitung nennt keinen Wert; am Prototyp messen) |
+| `federweg` / `federweg_h` | 35 mm vorne, 41 mm hinten (Dämpferhub gemessen 18 / 27 mm, Hebel ≥ 1,5; am Prototyp messen) |
 | `plattenstaerke` | 4 mm für Alu und Druck (Entscheidung 2026-10-27, keine Rippen) |
 | Grundplatte (Länge × Breite) | 354 × 144 mm, Überstand `gp_ueberstand` 20 mm vorne und hinten über die Getriebe (Entscheidung 2026-11-13) |
 | `zielgewicht` | ≤ 2,0 kg fahrfertig |
