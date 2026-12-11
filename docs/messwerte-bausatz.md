@@ -201,7 +201,7 @@ Reihenfolge auf der Radachse (Anleitung): **Lager BB2 – Stift MA10 – B4 – 
 Je Baugruppe ein eigener PR (AGENTS.md), in dieser Reihenfolge, weil die späteren vom Skelett ableiten:
 
 1. **Skelett:** Antriebsstrang, Knochen, Räder, Dämpferhüllen, Massenabgleich; Kollisionsprüfung mit Grundplatte, Motor und Akku.
-2. **Hinterachse:** Getriebegehäuse und Lagerbock neu auslegen (Lager 22,7 auseinander, Diff Ø 26,6, Tellerrad rechts), Radträger (B4-Anlage, Felge 52), Dämpferbrücke (Dämpfer 95 / 27, Federweg 41), Prüfstellungen `ha_dphi_aus`/`ha_dphi_ein` neu bestimmen.
+2. **Hinterachse** (erledigt 2026-12-12, Version 16, `docs/hinterachse.md` Fassung 2): Getriebegehäuse und Lagerbock neu auslegen (Lager 22,7 auseinander, Diff Ø 26,6, Tellerrad rechts), Radträger (B4-Anlage, Felge 52), Dämpferbrücke (Dämpfer 95 / 27, Federweg 41), Prüfstellungen `ha_dphi_aus`/`ha_dphi_ein` neu bestimmen.
 3. **Mittelantrieb:** Zahnebene X −99,1, Motorhalter und Abdeckung nachziehen.
 4. **Vorderachse:** Getriebe gespiegelt, Achsschenkel, Dämpferbrücke (69 / 18).
 5. **Karosseriehalter und Rammschutz:** Dämpferabstände und Längenreserve neu prüfen.
