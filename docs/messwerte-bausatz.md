@@ -89,6 +89,7 @@ Reihenfolge auf der Radachse (Anleitung): **Lager BB2 – Stift MA10 – B4 – 
 | Knochen N3 | Kreuzstiftabstand **58,5**, gesamt 67 (Stift ca. 4,25 vom Ende), Ø 9 (Welle und Kugelenden) |
 | Knochen Beugung | **27° geht** (Test von Hand, klemmt nicht, springt nicht heraus) |
 | Schiebeweg | im Diff-Becher 4, in der Radachse 6,5 |
+| Knochen auf Block (2026-12-11) | Becherrand Diff-Becher N2 bis Becherrand Radachse N1 **42,7**, Knochen gerade und ganz eingeschoben → Kreuzstift höchstens (58,5 − 42,7) / 2 = **7,9** unter dem Becherrand |
 
 ## 6 Räder
 
@@ -141,6 +142,7 @@ Reihenfolge auf der Radachse (Anleitung): **Lager BB2 – Stift MA10 – B4 – 
 - Gegenprobe hinten: Radmitte 104 (Spur 208; 208 + 41 = 249 ≈ Fahrzeugbreite 250, Spur ist also Mitte–Mitte) → Felgenmitte 11,1 hinter dem Becherende N1 → Becherrand N1 bei ca. Y 74,9 → **Lücke zum Diff-Becher (Y 34) ca. 41 mm**. Das Modell hat 42.
 - Der Knochen steckt beim Original damit **fast ganz in den Bechern** (Kreuzstift ca. 8 mm unter dem Rand, höchstens ca. 7,75 nach Innentiefe 12 − 4,25). `gelenk_becher` = 9 liegt nahe. In Fusion über den ganzen Federweg prüfen: Lücke zwischen ca. 41 (Block) und ca. 50 (Stift 2,2 unter dem Rand).
 - **Rad auf der Achse:** Das Gewindeende liegt **2,9 mm innerhalb** der Felgenaußenkante (vorne und hinten), nicht bündig wie angenommen. Felgenmitte hinter dem Becherende: hinten 11,1, vorne 14,1.
+- **Knochen auf Block (2026-12-11):** Mit der gemessenen Blocklänge (Summe der Einstecktiefen 15,8) und der Becherlage aus der Gegenprobe (Lücke 40,9) ginge der Knochen beim Einfedern um bis zu 1,8 mm auf Block. Am Original geht er das nicht, die Kette hat also einen Fehler. Das Original ist nicht zusammengebaut. **Schätzung (Nutzerentscheidung):** Die Radachse sitzt 2,5 mm weiter außen (`radachse_lage_schaetzung`, vorne und hinten); Lücke hinten 43,4, Gewindeende 0,4 innerhalb der Felgenaußenkante. Reserve bis Block hinten 0,7, bis ganz draußen 2,2. Beim ersten Zusammenbau prüfen.
 - **Anlage B4** (Becherende bis Innenseite B4): 11,7 statt `ha_u_nabe`/`va_u_nabe` = 10 → 1,7 mm mehr Platz für die Radlager.
 
 ### Räder
@@ -168,7 +170,8 @@ Reihenfolge auf der Radachse (Anleitung): **Lager BB2 – Stift MA10 – B4 – 
 | `antriebswelle_d` (netto) | Skelett | 10 | 9 | § 5 |
 | `gelenk_becher` | Skelett | 9 | 8 (Prüfung über Federweg) | § 5 |
 | `federweg_h` (neu) | Skelett | 35 (`federweg`) | 41 hinten, vorne `federweg` 35 | § 7, Nutzerentscheidung |
-| Lage Radachse im Rad | Skelett | Gewindeende bündig | Gewindeende 2,9 innen | § 6 |
+| Lage Radachse im Rad | Skelett | Gewindeende bündig | Gewindeende 2,9 innen, geschätzt 2,5 weiter außen (`radachse_lage_schaetzung`) → 0,4 innen | § 6, Schätzung 2026-12-11 |
+| `knochen_einsteck_max` | Skelett | 7,75 (aus Innentiefe) | 7,9 | § 5, Knochen auf Block |
 | `rad_durchmesser` | Skelett | 82 | 83 | § 6 |
 | `rad_breite` / `rad_breite_v` | Skelett | 41 / 32 | 39 / 31 | § 6 |
 | `rad_masse` | Skelett | 100 g | 53 / 50 g | § 6 |
@@ -211,3 +214,4 @@ Dafür muss Fusion mit dem MCP-Server laufen.
 - Motor 3652SL, Ritzel 24/25Z, Servo, Servohorn, Kingpin-Schraube, Saver-Feder
 - Kugellager (Breiten), Gewindeeinsätze, Karosserie, Klammern, TPU-Härte, Regler, UBEC, XT60
 - Becher E2 Innentiefe (für die Einstecktiefe der Kardanwelle)
+- Beim ersten Zusammenbau: Abstand der Becherränder N2 ↔ N1 in Fahrlage und Längsspiel des Knochens (prüft die Schätzung `radachse_lage_schaetzung`)
