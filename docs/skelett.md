@@ -1,9 +1,9 @@
 # Skelettmodell des Fahrzeugs
 
 - **Anforderungen:** `docs/anforderungen/skelett.md` (Kürzel SKE, Fassung 2)
-- **Fusion:** Projekt „open-rc-car“, Design „open-rc-car-skelett“, **Version 18** (Fassung 2 mit den Messwerten des Bausatzes vom 2026-12-10; v17 ist derselbe Stand vor dem Angleichen der Parameterkommentare). Ältere Stände: v7–v10 Umstellung auf den TT-02B mit vorläufigen Maßen (v10 nach Review 2); v11–v16 entstanden nur für die Parametertests von Grundplatte, Hinterachse und Karosseriehalter (280 mm und zurück auf 266 mm) und sind maßgleich mit v10.
-- **Exporte:** `cad/fusion/skelett.f3d`, `cad/step/skelett.step` (beide aus Version 18)
-- **Stand:** 2026-12-10 (Messwerte eingearbeitet, [M1])
+- **Fusion:** Projekt „open-rc-car“, Design „open-rc-car-skelett“, **Version 19** (Fassung 2 mit den Messwerten des Bausatzes vom 2026-12-10 und der geschätzten Lage der Radachse vom 2026-12-11; v18 ist der Stand vor der Schätzung, v17 derselbe Stand vor dem Angleichen der Parameterkommentare). Ältere Stände: v7–v10 Umstellung auf den TT-02B mit vorläufigen Maßen (v10 nach Review 2); v11–v16 entstanden nur für die Parametertests von Grundplatte, Hinterachse und Karosseriehalter (280 mm und zurück auf 266 mm) und sind maßgleich mit v10.
+- **Exporte:** `cad/fusion/skelett.f3d`, `cad/step/skelett.step` (beide aus Version 19)
+- **Stand:** 2026-12-11 (Messwerte eingearbeitet [M1], Lage der Radachse geschätzt)
 
 Das Skelett ist kein Bauteil. Es ist die Bezugsgeometrie für Grundplatte, Achsen, Mittelantrieb, Lenkung und Elektronikhalter: Fahrzeugparameter, Radpositionen mit Bewegungsraum, Hüllkörper aller räumlich relevanten Bausatz- und Zukaufteile und Bauraum für den späteren 4WD-Antrieb.
 
@@ -13,14 +13,14 @@ Das Skelett ist kein Bauteil. Es ist die Bezugsgeometrie für Grundplatte, Achse
 
 | Frage | Ergebnis |
 |---|---|
-| Passt alles hinein? | **Die Hüllkörper ja.** Die Interferenzanalyse über alle 39 Hüllkörper-Komponenten (+ Root) findet mit Ritzel 25Z und mit Ritzel 16Z jeweils **43 Überschneidungen, alle gewollt, 0 ungewollt** (Tabelle [Interferenz](#interferenzprüfung-mech-ske-010)). Mit den gemessenen Teilen erreicht das Motorritzel jetzt die Zahnebene: **`motor_welle_reserve` = 0,0 mm** (vorher −3,0 mm, siehe [Zahnebene](#zahnebene-ritzel-und-motor)). |
+| Passt alles hinein? | **Die Hüllkörper ja.** Die Interferenzanalyse über alle 39 Hüllkörper-Komponenten (+ Root) findet mit Ritzel 25Z und mit Ritzel 16Z jeweils **47 Überschneidungen, alle gewollt, 0 ungewollt** (Tabelle [Interferenz](#interferenzprüfung-mech-ske-010)). Mit den gemessenen Teilen erreicht das Motorritzel jetzt die Zahnebene: **`motor_welle_reserve` = 0,0 mm** (vorher −3,0 mm, siehe [Zahnebene](#zahnebene-ritzel-und-motor)). |
 | Länge der Grundplatte | **314,0 mm** (Hinterkante Hinterachsgetriebe bis Vorderkante Vorderachsgetriebe, unverändert) |
 | Breite der Grundplatte | **132,0 mm** im breiten Teil (Akku links bis Y = 58 mm, Elektronik rechts bis Y = −74 mm). Hinten 37,2 mm (Getriebe), vorne 46,6 mm (Getriebe links bis Servo rechts). |
 | Trennstelle | **`teilung_x` = 0 mm** (Fahrzeugmitte), Stoß mit 30 mm Überlappung von X = −15 bis +15 mm |
 | Teile für den Druck | hinten **172,0 × 132,0 mm**, vorne **172,0 × 132,0 mm**, beide einschließlich Überlappung ≤ 250 × 250 mm |
 | Schwerpunkt quer | **−4,78 mm** (rechts) neben der Fahrzeugmitte (Grenze 10 mm), über das ganze Design (929,7 g, Räder gewogen 53 / 50 g) |
 | Kardanwelle | E1 gemessen 140 mm, Becheröffnungen in der Original-Wanne gemessen 129,2 mm auseinander: Einstecktiefe 5,4 mm je Becher, Längsspiel eingebaut 0,5 mm (gemessen). `kardan_spiel` = 0,00 mm. |
-| **Wichtigster neuer Befund** | **Knochen N3 auf Block** (siehe [Knochen](#knochen-n3-über-den-federweg)): Nach der Messkette Diff-Becher → Knochen → Radachse → Felge steckt der Knochen hinten schon in Konstruktionslage auf Block (`knochen_block_statisch_h` = −0,12 mm), über den Federweg fehlen hinten bis zu **2,1 mm**, vorne 0,6 mm (`knochen_block_h`, `knochen_block_v`). Beim Original müsste der Knochen nach derselben Kette ebenfalls 2,1 mm zu tief stecken. Die Kette hat also einen Messfehler von mindestens 2 mm. **Direkt messen** (Messpunkt 1), bevor Hinter- und Vorderachse nachgezogen werden. |
+| **Knochen N3** | Nach der Messkette Diff-Becher → Knochen → Radachse → Felge ginge der Knochen über den Federweg hinten bis zu 1,8 mm auf Block. Am Original geht er das nicht, die Kette hat also einen Fehler. Das Original ist nicht zusammengebaut, deshalb ist die Lage der Radachse **geschätzt**: 2,5 mm weiter außen (`radachse_lage_schaetzung`, siehe [Knochen](#knochen-n3-über-den-federweg)). Damit bleiben hinten **0,7 mm bis Block** und 2,24 mm bis ganz draußen, vorne 2,2 / 1,82 mm. Gemessen ist die Blocklänge: Becherränder 42,7 mm auseinander, Knochen auf Block (2026-12-11). |
 | Weitere offene Punkte | Wellenwinkel hinten ausgefedert jetzt **29,5°** (Federweg hinten 41 mm), getestet sind 27° (Messpunkt 2). Eine eigene Rutschkupplung passt zwischen die Lager von E2 nicht (`rk_luft` = −9 mm); v1 fährt ohne (Nutzerentscheidung 2026-11-01). |
 
 ## Quellen
@@ -61,17 +61,17 @@ Dazu je Vorderrad eine Lenkachse (`lenkachse-vl`, `lenkachse-vr`), Schnitt zweie
 
 - Jeder Hüllkörper ist eine eigene Komponente, Name nach dem Schema `<baugruppe>-<teil>`, z. B. `elektronik-akku` oder `antrieb-getriebe-hinten`.
 - Jeder Körper entsteht aus einer voll bestimmten Skizze im Ursprung der Komponente (Rechteck mittig zum Ursprung oder Kreis um den Ursprung), einer symmetrischen Extrusion und einer Verschiebung (X/Y/Z). Alle Maße der Skizzen, die Extrusionslängen und die Verschiebungen sind Ausdrücke aus Benutzerparametern. Zusammengesetzte Hüllkörper (Zahnradabdeckung, Kardanwelle mit Bechern, Getriebe mit Diff-Bechern, Bewegungsräume) werden mit „Kombinieren“ vereinigt.
-- Feste Zahlen gibt es nur bei Lagen auf der Fahrzeugmitte (Verschiebung Y = 0 mm), bei Winkeln von 0° und bei den Ursprungsebenen Fahrzeugmitte und Boden. Das sind Festlegungen des Koordinatensystems, keine Maße eines Hüllkörpers. Prüfskript über alle Modellparameter (Version 18): keine andere feste Zahl.
+- Feste Zahlen gibt es nur bei Lagen auf der Fahrzeugmitte (Verschiebung Y = 0 mm), bei Winkeln von 0° und bei den Ursprungsebenen Fahrzeugmitte und Boden. Das sind Festlegungen des Koordinatensystems, keine Maße eines Hüllkörpers. Prüfskript über alle Modellparameter (Version 18; Version 19 ändert nur Benutzerparameter): keine andere feste Zahl.
 - **Vorne und hinten getrennt:** Spur und Radbreite sind beim TT-02B vorne und hinten verschieden. Alle vorderen Komponenten (`*-vl`, `*-vr`) verwenden `rad_y_v`, `rad_breite_v` und `felge_breite_v`, die hinteren `rad_y`, `rad_breite` und `felge_breite`. Die Dämpfer vorne verwenden `daempfer_l_v` und `daempfer_d_v`. **Federweg:** vorne `federweg` (35 mm), hinten `federweg_h` (41 mm, Nutzerentscheidung 2026-12-10); Radräume und Wellenräume hinten sowie die Wellenwinkel hinten hängen an `einfederweg_h`/`ausfederweg_h`.
 - Bewegungsraum der Räder: zwei Zylinder in der tiefsten und höchsten Radstellung, verbunden durch einen Quader; vorne zusätzlich als Kreismuster um die Lenkachse mit `lenk_schritte` = 7 Stellungen über ±`lenkwinkel_max` (Schritt 10°) und vereinigt.
-- Antriebswellen: schräger Zylinder `antriebswelle_d` × Wellenlänge vom inneren Kreuzstift (Y = ±`diff_abtrieb_y`, Z = `antrieb_z`) zum äußeren Kreuzstift auf Radmittenhöhe. Die Wellenlänge gilt räumlich; das äußere Gelenk liegt bei Y = `diff_abtrieb_y` + √(l² − `antrieb_dz`²) = 82,71 mm. Die Radachse sitzt so im Rad, wie sie gemessen ist: Gewindeende 2,9 mm innerhalb der Felgenaußenkante (`radachse_gewinde_innen`), Becherrand hinten bei Y ±74,9, vorne ±76,4 (`n1_rand_*_y`).
-- Bewegungsraum der Wellen und Radachsen (`antrieb-wellenraum-*`): Die Welle schwenkt um das innere Gelenk von ausgefedert bis eingefedert (`wellen_schritte` = 7 Stellungen), die Radachse folgt dem Rad über den Federweg. Vorne dreht die Radachse zusätzlich mit `lenk_schritte` Stellungen um die Lenkachse, die Welle schwenkt um ±`antriebswelle_v_gier` um eine senkrechte Achse durch das innere Gelenk. Mit den Messwerten liegt das äußere Gelenk 5,79 mm innerhalb der angenommenen Lenkachse (`lenkgelenk_versatz`), der Schwenk ist ±2,84°. `antriebswelle_v_gier` ist mindestens 2°, sonst fallen die 3 Musterstellungen fast zusammen und die Vereinigung in Fusion scheitert.
+- Antriebswellen: schräger Zylinder `antriebswelle_d` × Wellenlänge vom inneren Kreuzstift (Y = ±`diff_abtrieb_y`, Z = `antrieb_z`) zum äußeren Kreuzstift auf Radmittenhöhe. Die Wellenlänge gilt räumlich; das äußere Gelenk liegt bei Y = `diff_abtrieb_y` + √(l² − `antrieb_dz`²) = 83,96 mm. Die Radachse sitzt nach der Messung mit dem Gewindeende 2,9 mm innerhalb der Felgenaußenkante (`radachse_gewinde_innen`) und ist um die geschätzten 2,5 mm (`radachse_lage_schaetzung`) nach außen verschoben: Gewindeende 0,4 mm innerhalb der Felgenaußenkante, Becherrand hinten bei Y ±77,4, vorne ±78,9 (`n1_rand_*_y`).
+- Bewegungsraum der Wellen und Radachsen (`antrieb-wellenraum-*`): Die Welle schwenkt um das innere Gelenk von ausgefedert bis eingefedert (`wellen_schritte` = 7 Stellungen), die Radachse folgt dem Rad über den Federweg. Vorne dreht die Radachse zusätzlich mit `lenk_schritte` Stellungen um die Lenkachse, die Welle schwenkt um ±`antriebswelle_v_gier` um eine senkrechte Achse durch das innere Gelenk. Mit den Messwerten liegt das äußere Gelenk 4,54 mm innerhalb der angenommenen Lenkachse (`lenkgelenk_versatz`), der Schwenk ist ±2,22°. `antriebswelle_v_gier` ist mindestens 2°, sonst fallen die 3 Musterstellungen fast zusammen und die Vereinigung in Fusion scheitert.
 - Massen: Die Hüllkörper mit belegter Masse haben je ein eigenes Material (`masse-<komponente>`), die Räder je Achse ein gemeinsames Material (`masse-fahrwerk-rad-v`, `masse-fahrwerk-rad-h`, weil die Räder vorne und hinten verschieden breit und schwer sind: `rad_masse_v` 50 g, `rad_masse` 53 g). Die Dichte ist so gesetzt, dass Fusion den Wert des Masse-Parameters anzeigt. Alle anderen Körper haben das Material `masse-null` (0,001 kg/m³). **Die Masse-Parameter sind nicht ans Modell gebunden.** Nach einer Änderung eines Masse-Parameters oder der Maße dieser Hüllkörper den [Massenabgleich](#massenabgleich-skript) ausführen.
-- **Referenz für spätere Baugruppen:** Jede Baugruppe entsteht in einem eigenen Fusion-Design im Projekt „open-rc-car“ und übernimmt Benutzerparameter, Bezugsebenen und Hüllkörper per **Ableiten** aus „open-rc-car-skelett“. Alle Benutzerparameter sind als Favoriten markiert (Prüfskript: 193 von 193). Die Umstellung ist eine neue Version desselben Designs. In der Grundplatte (PR #6) wurde die alte Ableitung entfernt und neu angelegt (Fassung 2 der Grundplatte); spätere Änderungen am Skelett werden dort mit „Ableitung aktualisieren“ nachgezogen.
+- **Referenz für spätere Baugruppen:** Jede Baugruppe entsteht in einem eigenen Fusion-Design im Projekt „open-rc-car“ und übernimmt Benutzerparameter, Bezugsebenen und Hüllkörper per **Ableiten** aus „open-rc-car-skelett“. Alle Benutzerparameter sind als Favoriten markiert (Prüfskript: 194 von 194). Die Umstellung ist eine neue Version desselben Designs. In der Grundplatte (PR #6) wurde die alte Ableitung entfernt und neu angelegt (Fassung 2 der Grundplatte); spätere Änderungen am Skelett werden dort mit „Ableitung aktualisieren“ nachgezogen.
 
 ## Parameterliste (MECH-SKE-001, MECH-SKE-002)
 
-193 Benutzerparameter, jeder mit Kommentar (Quelle, „gemessen 2026-12-10 [M1]“, „belegt“, „vorläufig“ oder „abgeleitet“), Werte im Startzustand, direkt aus Fusion ausgelesen (Version 18). Gemessene Maße haben keinen Zuschlag mehr. Entfernt mit der Messung: `rk_serie_luft` (das Hauptzahnrad sitzt zwischen den Lagern, nicht vor dem Becher), `daempfer_augen`, `daempfer_feder_h`, `daempfer_feder_v` (ersetzt durch die gemessenen Augenabstände). **Prüfmaße** (`*_spiel`, `*_luft`, `*_reserve`, `e2_frei`, `knochen_*`, `hebel_*`) steuern nichts im Modell; sie zeigen, ob feste Bausatz- und Zukaufteil-Maße zusammenpassen. Die Parameter und Hüllkörper der Fassung 1 sind entfernt (Liste unter [Historie](#historie)). Prüfskript: Suche nach den Bezeichnungen des früheren Spenders und seiner Quellen in Parameternamen, Ausdrücken, Kommentaren und Komponentennamen ergibt 0 Treffer.
+194 Benutzerparameter, jeder mit Kommentar (Quelle, „gemessen 2026-12-10 [M1]“, „geschätzt“, „belegt“, „vorläufig“ oder „abgeleitet“), Werte im Startzustand, direkt aus Fusion ausgelesen (Version 19). Gemessene Maße haben keinen Zuschlag mehr. Entfernt mit der Messung: `rk_serie_luft` (das Hauptzahnrad sitzt zwischen den Lagern, nicht vor dem Becher), `daempfer_augen`, `daempfer_feder_h`, `daempfer_feder_v` (ersetzt durch die gemessenen Augenabstände). **Prüfmaße** (`*_spiel`, `*_luft`, `*_reserve`, `e2_frei`, `knochen_*`, `hebel_*`) steuern nichts im Modell; sie zeigen, ob feste Bausatz- und Zukaufteil-Maße zusammenpassen. Die Parameter und Hüllkörper der Fassung 1 sind entfernt (Liste unter [Historie](#historie)). Prüfskript: Suche nach den Bezeichnungen des früheren Spenders und seiner Quellen in Parameternamen, Ausdrücken, Kommentaren und Komponentennamen ergibt 0 Treffer.
 
 **Spur:** Tamiya nennt „Tread“ 217 mm vorne und 208 mm hinten [P2]. Der Wert bezieht sich auf **Radmitte zu Radmitte**: 217 + 32 = 249 mm und 208 + 41 = 249 mm, das ist die Fahrzeugbreite von 250 mm [P2]. Außen über die Räder gemessen wäre das Auto nur 217 mm breit. Deshalb `rad_y` = `spurbreite` / 2.
 
@@ -112,7 +112,7 @@ Dazu je Vorderrad eine Lenkachse (`lenkachse-vl`, `lenkachse-vr`), Schnitt zweie
 | `getriebe_ueber_achse` | `22 mm + huelle_zuschlag` | 24,00 mm | Getriebe: Bauraum des eigenen Gehäuses, Tellerrad GB4 gemessen Ø 39,5 mm (r 19,75) + Wand, mit Zuschlag; Höhe über Diff-Achse |
 | `getriebe_l` | `getriebe_hinter_achse + getriebe_vor_achse` | 51,90 mm | Getriebe hinten: abgeleitet (Diff, Kegelritzel, Lager) |
 | `getriebe_h` | `antrieb_z + getriebe_ueber_achse - platte_oben` | 51,60 mm | Getriebe: abgeleitet |
-| `diff_abtrieb_y` | `n2_rand_y - gelenk_becher` | 26,19 mm | Getriebe: Kreuzstift Diff-Abtrieb N2 quer, abgeleitet aus Messung (N2-Rand minus gelenk_becher); Vorgabe für die Getriebegehäuse |
+| `diff_abtrieb_y` | `n2_rand_y - gelenk_becher` | 27,44 mm | Getriebe: Kreuzstift Diff-Abtrieb N2 quer, abgeleitet aus Messung (N2-Rand minus gelenk_becher); Vorgabe für die Getriebegehäuse |
 | `rk_d` | `hz_d + 2 * huelle_zuschlag` | 47,20 mm | Rutschkupplung: vorläufig, mit Zuschlag, Kopfkreis Hauptzahnrad 70Z |
 | `rk_l` | `abdeckung_x_vorne - abdeckung_wand - rk_x_hinten` | 13,00 mm | Rutschkupplung/Hauptzahnrad: Bauraum im vollen Ø von der Vorderkante des hinteren Lagers bis zur Vorderwand der Zahnradabdeckung; davor liegt der Motor neben E2 (wie TT-02B) |
 | `motor_d` | `36 mm` | 36,00 mm | Motor: belegt, Lindinger [E2] |
@@ -179,8 +179,8 @@ Dazu je Vorderrad eine Lenkachse (`lenkachse-vl`, `lenkachse-vr`), Schnitt zweie
 | `empf_masse` | `12.7 g` | 12,7 g | Masse: belegt, Lindinger [E4]; nicht ans Modell gebunden: wirkt über die Dichte des Materials masse-*, nach Änderung Massenabgleich (docs/skelett.md) ausführen |
 | `ubec_masse` | `34 g` | 34,0 g | Masse: belegt, RC Team [E8]; nicht ans Modell gebunden: wirkt über die Dichte des Materials masse-*, nach Änderung Massenabgleich (docs/skelett.md) ausführen |
 | `antrieb_dz` | `antrieb_z - rad_z` | 15,10 mm | abgeleitet: Höhe Diff-Abtrieb über Radmitte in Konstruktionslage |
-| `antriebswelle_h_y` | `diff_abtrieb_y + sqrt(antriebswelle_h_l ^ 2 - antrieb_dz ^ 2)` | 82,71 mm | abgeleitet: äußerer Kreuzstift hinten quer, Welle schräg mit Länge antriebswelle_h_l |
-| `antriebswelle_v_y` | `diff_abtrieb_y + sqrt(antriebswelle_v_l ^ 2 - antrieb_dz ^ 2)` | 82,71 mm | abgeleitet: äußerer Kreuzstift vorne quer, Welle schräg mit Länge antriebswelle_v_l |
+| `antriebswelle_h_y` | `diff_abtrieb_y + sqrt(antriebswelle_h_l ^ 2 - antrieb_dz ^ 2)` | 83,96 mm | abgeleitet: äußerer Kreuzstift hinten quer, Welle schräg mit Länge antriebswelle_h_l |
+| `antriebswelle_v_y` | `diff_abtrieb_y + sqrt(antriebswelle_v_l ^ 2 - antrieb_dz ^ 2)` | 83,96 mm | abgeleitet: äußerer Kreuzstift vorne quer, Welle schräg mit Länge antriebswelle_v_l |
 | `antriebswelle_h_winkel` | `asin(antrieb_dz / antriebswelle_h_l)` | 14,96° | abgeleitet: Neigung Antriebswelle hinten in Konstruktionslage (außen tiefer) |
 | `antriebswelle_v_winkel` | `asin(antrieb_dz / antriebswelle_v_l)` | 14,96° | abgeleitet: Neigung Antriebswelle vorne in Konstruktionslage (außen tiefer) |
 | `antriebswelle_h_winkel_aus` | `asin(( antrieb_dz + ausfederweg_h ) / antriebswelle_h_l)` | 29,45° | abgeleitet: Neigung Antriebswelle hinten ausgefedert (Rad um ausfederweg_h tiefer) |
@@ -188,8 +188,8 @@ Dazu je Vorderrad eine Lenkachse (`lenkachse-vl`, `lenkachse-vr`), Schnitt zweie
 | `antriebswelle_v_winkel_aus` | `asin(( antrieb_dz + ausfederweg ) / antriebswelle_v_l)` | 27,23° | abgeleitet: Neigung Antriebswelle vorne ausgefedert |
 | `antriebswelle_v_winkel_ein` | `asin(( antrieb_dz - einfederweg ) / antriebswelle_v_l)` | -8,09° | abgeleitet: Neigung Antriebswelle vorne eingefedert (negativ = außen höher) |
 | `wellen_schritte` | `7` | 7 | Bewegungsraum Antriebswelle: Anzahl Stellungen über den Federweg |
-| `lenkgelenk_versatz` | `antriebswelle_v_y - ( rad_y_v - lenkachse_versatz )` | -5,79 mm | abgeleitet: äußeres Gelenk vorne außerhalb der Lenkachse (ideal 0, Hinweis für die Lenkung) |
-| `antriebswelle_v_gier` | `max(asin(abs(lenkgelenk_versatz) * sin(lenkwinkel_max) / antriebswelle_v_l); 2 deg)` | 2,84° | abgeleitet: Schwenk der Welle vorne um das innere Gelenk beim vollen Lenkeinschlag, mindestens 2 deg (sonst fallen die Musterstellungen fast zusammen und die Vereinigung scheitert; größer = sicher) |
+| `lenkgelenk_versatz` | `antriebswelle_v_y - ( rad_y_v - lenkachse_versatz )` | -4,54 mm | abgeleitet: äußeres Gelenk vorne außerhalb der Lenkachse (ideal 0, Hinweis für die Lenkung) |
+| `antriebswelle_v_gier` | `max(asin(abs(lenkgelenk_versatz) * sin(lenkwinkel_max) / antriebswelle_v_l); 2 deg)` | 2,22° | abgeleitet: Schwenk der Welle vorne um das innere Gelenk beim vollen Lenkeinschlag, mindestens 2 deg (sonst fallen die Musterstellungen fast zusammen und die Vereinigung scheitert; größer = sicher) |
 | `radachse_h_l` | `43.7 mm` | 43,70 mm | Radachse N1: Gesamtlänge 43,7 mm (Becher Ø 17 x 18, Welle Ø 5, Gewinde M4 x 11), gemessen 2026-12-10 [M1] |
 | `radachse_v_l` | `radachse_h_l` | 43,70 mm | Radachse vorne: gleiches Teil N1 ([A1] S. 9) |
 | `radachse_h_spiel` | `antriebswelle_h_y - ( n1_rand_h_y + gelenk_becher )` | 0,00 mm | Prüfmaß: Kreuzstift außen hinten gegen gelenk_becher, 0 per Konstruktion (Knochen gleich tief) |
@@ -207,7 +207,7 @@ Dazu je Vorderrad eine Lenkachse (`lenkachse-vl`, `lenkachse-vr`), Schnitt zweie
 | `rad_breite_v` | `31 mm` | 31,00 mm | Rad vorne: gemessen 2026-12-10 [M1], Breite mit Reifen 31 mm ([P2] nennt 32 mm) |
 | `rad_y_v` | `spurbreite_v / 2` | 108,50 mm | abgeleitet: Radmitte quer vorne (Spur = Radmitte zu Radmitte) |
 | `zahn_modul` | `0.6 mm` | 0,60 mm | Zahnräder: belegt, Tamiya Modul 0,6 (docs/zukaufteile-v1.md) |
-| `gelenk_becher` | `( sqrt(antriebswelle_h_l ^ 2 - antrieb_dz ^ 2) - ( n1_rand_h_y - n2_rand_y ) ) / 2` | 7,81 mm | Gelenkbecher N1/N2: Kreuzstift unter dem Becherrand in Konstruktionslage hinten, abgeleitet (Knochen gleich tief in beiden Bechern); höchstens knochen_einsteck_max |
+| `gelenk_becher` | `( sqrt(antriebswelle_h_l ^ 2 - antrieb_dz ^ 2) - ( n1_rand_h_y - n2_rand_y ) ) / 2` | 6,56 mm | Gelenkbecher N1/N2: Kreuzstift unter dem Becherrand in Konstruktionslage hinten, abgeleitet (Knochen gleich tief in beiden Bechern); höchstens knochen_einsteck_max |
 | `gelenk_becher_d` | `17 mm` | 17,00 mm | Gelenkbecher N1/N2: Ø 17 mm, gemessen 2026-12-10 [M1] |
 | `getriebe_vor_achse` | `getriebe_eingang - e2_lager_h_ab` | 27,90 mm | Getriebe: abgeleitet aus Messung, Diff-Achse bis Vorderkante hinteres Lager BB2 von E2; im Getriebe liegen Kegelritzel GB2 und hinteres Lager, davor zwischen den Lagern GB3 und GB5 |
 | `kardan_l` | `140 mm` | 140,00 mm | Kardanwelle E1: Länge 140 mm, gemessen 2026-12-10 [M1] |
@@ -252,24 +252,25 @@ Dazu je Vorderrad eine Lenkachse (`lenkachse-vl`, `lenkachse-vr`), Schnitt zweie
 | `hz_b` | `6 mm` | 6,00 mm | Hauptzahnrad GB5: Zahnbreite 6 mm, gemessen 2026-12-10 [M1] |
 | `n2_rand_y` | `34 mm` | 34,00 mm | Diff-Becher N2: Becherrand quer, Diff mit beiden N2 Rand zu Rand 68 mm, gemessen 2026-12-10 [M1]; Diff mittig (E2 mittig gemessen) |
 | `n2_l` | `17.4 mm` | 17,40 mm | Diff-Becher N2: Länge 17,4 mm (Ø 17, Innentiefe 12), gemessen 2026-12-10 [M1] |
-| `knochen_einsteck_max` | `7.75 mm` | 7,75 mm | Knochen N3: Kreuzstift höchstens 7,75 mm unter dem Becherrand (Innentiefe N1/N2 12 mm - Stift 4,25 mm vom Ende), abgeleitet aus Messung |
+| `knochen_einsteck_max` | `7.9 mm` | 7,90 mm | Knochen N3: Kreuzstift höchstens 7,9 mm unter dem Becherrand, gemessen 2026-12-11 (Knochen auf Block: Becherrand N2 bis Becherrand N1 42,7 mm, Kreuzstiftabstand 58,5 mm, (58,5 - 42,7) / 2) |
 | `knochen_schiebeweg_n2` | `4 mm` | 4,00 mm | Knochen N3: Schiebeweg im Diff-Becher N2 4 mm, gemessen 2026-12-10 [M1] |
 | `knochen_schiebeweg_n1` | `6.5 mm` | 6,50 mm | Knochen N3: Schiebeweg in der Radachse N1 6,5 mm, gemessen 2026-12-10 [M1] |
 | `radachse_gewinde_innen` | `2.9 mm` | 2,90 mm | Radachse N1: Gewindeende liegt 2,9 mm innerhalb der Felgenaußenkante, abgeleitet aus Messung (B4 12 x 5,9 ohne Bund, Felgentiefe innen bis Sechskant hinten 24 / vorne 18) |
-| `radachse_h_ende_y` | `rad_y + felge_breite / 2 - radachse_gewinde_innen` | 118,60 mm | abgeleitet: Gewindeende Radachse N1 hinten quer |
-| `radachse_v_ende_y` | `rad_y_v + felge_breite_v / 2 - radachse_gewinde_innen` | 120,10 mm | abgeleitet: Gewindeende Radachse N1 vorne quer |
-| `n1_rand_h_y` | `radachse_h_ende_y - radachse_h_l` | 74,90 mm | abgeleitet: Becherrand Radachse N1 hinten quer |
-| `n1_rand_v_y` | `radachse_v_ende_y - radachse_v_l` | 76,40 mm | abgeleitet: Becherrand Radachse N1 vorne quer |
-| `knochen_einsteck_min` | `2 * knochen_einsteck_max - knochen_schiebeweg_n2 - knochen_schiebeweg_n1` | 5,00 mm | Knochen N3: kleinste Summe der Einstecktiefen beider Kreuzstifte, abgeleitet aus Messung (ganz draußen) |
-| `knochen_tiefe_h_max` | `sqrt(antriebswelle_h_l ^ 2 - max(antrieb_dz - einfederweg_h; 0 mm) ^ 2) - ( n1_rand_h_y - n2_rand_y )` | 17,60 mm | Prüfgröße: größte Summe der Einstecktiefen hinten über den Federweg (Rad senkrecht, Näherung) |
-| `knochen_tiefe_h_min` | `sqrt(antriebswelle_h_l ^ 2 - ( antrieb_dz + ausfederweg_h ) ^ 2) - ( n1_rand_h_y - n2_rand_y )` | 10,04 mm | Prüfgröße: kleinste Summe der Einstecktiefen hinten (ausgefedert) |
-| `knochen_tiefe_v_max` | `sqrt(antriebswelle_v_l ^ 2 - max(antrieb_dz - einfederweg; 0 mm) ^ 2) - ( n1_rand_v_y - n2_rand_y )` | 16,10 mm | Prüfgröße: größte Summe der Einstecktiefen vorne über den Federweg (Rad senkrecht, Näherung) |
-| `knochen_tiefe_v_min` | `sqrt(antriebswelle_v_l ^ 2 - ( antrieb_dz + ausfederweg ) ^ 2) - ( n1_rand_v_y - n2_rand_y )` | 9,62 mm | Prüfgröße: kleinste Summe der Einstecktiefen vorne (ausgefedert) |
-| `knochen_block_h` | `2 * knochen_einsteck_max - knochen_tiefe_h_max` | -2,10 mm | Prüfmaß: Reserve bis der Knochen hinten auf Block geht, muss >= 0 sein |
-| `knochen_raus_h` | `knochen_tiefe_h_min - knochen_einsteck_min` | 5,04 mm | Prüfmaß: Reserve bis der Knochen hinten ganz draußen ist, muss >= 0 sein |
-| `knochen_block_v` | `2 * knochen_einsteck_max - knochen_tiefe_v_max` | -0,60 mm | Prüfmaß: Reserve bis der Knochen vorne auf Block geht, muss >= 0 sein |
-| `knochen_raus_v` | `knochen_tiefe_v_min - knochen_einsteck_min` | 4,62 mm | Prüfmaß: Reserve bis der Knochen vorne ganz draußen ist, muss >= 0 sein |
-| `knochen_block_statisch_h` | `2 * knochen_einsteck_max - 2 * gelenk_becher` | -0,12 mm | Prüfmaß: Reserve bis Block hinten in Konstruktionslage |
+| `radachse_h_ende_y` | `rad_y + felge_breite / 2 - radachse_gewinde_innen + radachse_lage_schaetzung` | 121,10 mm | abgeleitet: Gewindeende Radachse N1 hinten quer (gemessene Lage plus radachse_lage_schaetzung) |
+| `radachse_v_ende_y` | `rad_y_v + felge_breite_v / 2 - radachse_gewinde_innen + radachse_lage_schaetzung` | 122,60 mm | abgeleitet: Gewindeende Radachse N1 vorne quer (gemessene Lage plus radachse_lage_schaetzung) |
+| `n1_rand_h_y` | `radachse_h_ende_y - radachse_h_l` | 77,40 mm | abgeleitet: Becherrand Radachse N1 hinten quer |
+| `n1_rand_v_y` | `radachse_v_ende_y - radachse_v_l` | 78,90 mm | abgeleitet: Becherrand Radachse N1 vorne quer |
+| `knochen_einsteck_min` | `2 * knochen_einsteck_max - knochen_schiebeweg_n2 - knochen_schiebeweg_n1` | 5,30 mm | Knochen N3: kleinste Summe der Einstecktiefen beider Kreuzstifte, abgeleitet aus Messung (Block 15,8 mm minus Schiebewege 4 + 6,5 mm) |
+| `knochen_tiefe_h_max` | `sqrt(antriebswelle_h_l ^ 2 - max(antrieb_dz - einfederweg_h; 0 mm) ^ 2) - ( n1_rand_h_y - n2_rand_y )` | 15,10 mm | Prüfgröße: größte Summe der Einstecktiefen hinten über den Federweg (Rad senkrecht, Näherung) |
+| `knochen_tiefe_h_min` | `sqrt(antriebswelle_h_l ^ 2 - ( antrieb_dz + ausfederweg_h ) ^ 2) - ( n1_rand_h_y - n2_rand_y )` | 7,54 mm | Prüfgröße: kleinste Summe der Einstecktiefen hinten (ausgefedert) |
+| `knochen_tiefe_v_max` | `sqrt(antriebswelle_v_l ^ 2 - max(antrieb_dz - einfederweg; 0 mm) ^ 2) - ( n1_rand_v_y - n2_rand_y )` | 13,60 mm | Prüfgröße: größte Summe der Einstecktiefen vorne über den Federweg (Rad senkrecht, Näherung) |
+| `knochen_tiefe_v_min` | `sqrt(antriebswelle_v_l ^ 2 - ( antrieb_dz + ausfederweg ) ^ 2) - ( n1_rand_v_y - n2_rand_y )` | 7,12 mm | Prüfgröße: kleinste Summe der Einstecktiefen vorne (ausgefedert) |
+| `knochen_block_h` | `2 * knochen_einsteck_max - knochen_tiefe_h_max` | 0,70 mm | Prüfmaß: Reserve bis der Knochen hinten auf Block geht, muss >= 0 sein |
+| `knochen_raus_h` | `knochen_tiefe_h_min - knochen_einsteck_min` | 2,24 mm | Prüfmaß: Reserve bis der Knochen hinten ganz draußen ist, muss >= 0 sein |
+| `knochen_block_v` | `2 * knochen_einsteck_max - knochen_tiefe_v_max` | 2,20 mm | Prüfmaß: Reserve bis der Knochen vorne auf Block geht, muss >= 0 sein |
+| `knochen_raus_v` | `knochen_tiefe_v_min - knochen_einsteck_min` | 1,82 mm | Prüfmaß: Reserve bis der Knochen vorne ganz draußen ist, muss >= 0 sein |
+| `knochen_block_statisch_h` | `2 * knochen_einsteck_max - 2 * gelenk_becher` | 2,68 mm | Prüfmaß: Reserve bis Block hinten in Konstruktionslage |
+| `radachse_lage_schaetzung` | `2.5 mm` | 2,50 mm | Radachse N1: geschätzt 2026-12-11, Radachse sitzt 2,5 mm weiter außen als die Messkette ergibt (Original nicht zusammengebaut; sonst ginge der Knochen über den Federweg auf Block). Vorne und hinten. Beim Zusammenbau prüfen |
 
 ## Hüllkörper (MECH-SKE-006, MECH-SKE-007)
 
@@ -290,12 +291,12 @@ Dazu je Vorderrad eine Lenkachse (`lenkachse-vl`, `lenkachse-vr`), Schnitt zweie
 | `mittelantrieb-zahnradabdeckung` | Zahnradabdeckung, Eigenbau (50) | Zylinder r 26,6 um das Hauptzahnrad und r 13,1 um das Ritzel (25Z), Länge 15 | −105,1…−90,1 / −41,6…26,6 / 30…83,2 | Bauraum | MECH-SKE-014: 3 mm Abstand + 2 mm Wand zum Kopfkreis und vor dem Ritzel |
 | `antrieb-getriebe-hinten` | Hinterachsdiff mit Tellerrad GB4, Kegelritzel GB2, hinterem Lager von E2 (2) im eigenen Gehäuse (43); Diff-Becher N2 | Kasten 51,9 × 37,2 × 51,6, dazu Zylinder Ø 17 × 68 quer (Diff-Becher) | −157…−105,1 / ±18,6 (Becher ±34) / 29…80,6 | vorläufig (Gehäusewand) | Diff, Tellerrad, Becher und Lage von E2 gemessen [M1]; Wand und Zuschlag des eigenen Gehäuses vorläufig |
 | `antrieb-getriebe-vorne` | Vorderachsdiff, 4WD (12), mit Kegelritzelwelle E2 bis zum Becher | Kasten 76,6 × 37,2 × 51,6, Diff-Becher wie hinten | 80,4…157 / ±18,6 (Becher ±34) / 29…80,6 | vorläufig (Gehäusewand) | wie hinten |
-| `antrieb-antriebswelle-hl`, `-hr` | Antriebswellen N3 (6) | Ø 9 × 58,5, schräg 14,96° (Kreuzstift innen Y ±26,19 / Z 56,6, außen Y ±82,71 / Z 41,5) | X −137,5…−128,5 / ±25,0…±83,9 / 37,2…60,9 | gemessen [M1] | Kreuzstiftabstand 58,5 mm, Ø 9 mm |
+| `antrieb-antriebswelle-hl`, `-hr` | Antriebswellen N3 (6) | Ø 9 × 58,5, schräg 14,96° (Kreuzstift innen Y ±27,44 / Z 56,6, außen Y ±83,96 / Z 41,5) | X −137,5…−128,5 / ±26,3…±85,1 / 37,1…61,0 | gemessen [M1] | Kreuzstiftabstand 58,5 mm, Ø 9 mm |
 | `antrieb-antriebswelle-vl`, `-vr` | Antriebswellen N3 vorne, 4WD (12) | wie hinten | X 128,5…137,5 | gemessen [M1] | wie hinten, gleiches Teil |
-| `antrieb-radachse-hl`, `-hr` | Radachsen N1 hinten (7) mit Sechskant B4 | Ø 17 × 43,7 | Y ±74,9…±118,6 / Z Achse 41,5 | gemessen [M1] | Länge 43,7 mm, Becher Ø 17 mm; Gewindeende 2,9 mm innerhalb der Felgenaußenkante (abgeleitet aus Felge und B4) |
-| `antrieb-radachse-vl`, `-vr` | Radachsen N1 vorne (8) | wie hinten | Y ±76,4…±120,1 | gemessen [M1] | gleiches Teil N1 |
-| `antrieb-wellenraum-hl`, `-hr` | Bewegungsraum Antriebswelle und Radachse hinten | Welle −12,07…29,46° um das innere Gelenk, Radachse über den Federweg hinten (41 mm) | X −141,5…−124,5 / ±24,0…±118,6 / 19,3…77,3 | abgeleitet | Parameter Welle, Radachse, `federweg_h` |
-| `antrieb-wellenraum-vl`, `-vr` | Bewegungsraum vorne | Welle −8,09…27,23°, dazu ±2,84° um das innere Gelenk und Radachse ±30° um die Lenkachse | X 109,8…156,2 / ±24,1…±121,1 / 21,3…73,3 | abgeleitet | Parameter Welle, Radachse, `federweg`, Lenkung |
+| `antrieb-radachse-hl`, `-hr` | Radachsen N1 hinten (7) mit Sechskant B4 | Ø 17 × 43,7 | Y ±77,4…±121,1 / Z Achse 41,5 | gemessen [M1], Lage geschätzt | Länge 43,7 mm, Becher Ø 17 mm; Gewindeende nach Messung 2,9 mm innerhalb der Felgenaußenkante, um `radachse_lage_schaetzung` 2,5 mm nach außen geschätzt |
+| `antrieb-radachse-vl`, `-vr` | Radachsen N1 vorne (8) | wie hinten | Y ±78,9…±122,6 | gemessen [M1], Lage geschätzt | gleiches Teil N1 |
+| `antrieb-wellenraum-hl`, `-hr` | Bewegungsraum Antriebswelle und Radachse hinten | Welle −12,07…29,46° um das innere Gelenk, Radachse über den Federweg hinten (41 mm) | X −141,5…−124,5 / ±25,2…±121,1 / 19,3…77,3 | abgeleitet | Parameter Welle, Radachse, `federweg_h` |
+| `antrieb-wellenraum-vl`, `-vr` | Bewegungsraum vorne | Welle −8,09…27,23°, dazu ±2,22° um das innere Gelenk und Radachse ±30° um die Lenkachse | X 108,6…157,4 / ±25,4…±123,6 / 21,3…73,3 | abgeleitet | Parameter Welle, Radachse, `federweg`, Lenkung |
 | `fahrwerk-daempfer-hl`, `-hr` | CVA-Dämpfer hinten (9) | Ø 18 × 102, senkrecht, ausgefedert | X −118…−100 / ±46…±64 / 35…137 | gemessen [M1] (Lage vorläufig) | Augenabstand 95 mm ausgefedert, 68 mm eingefedert (Hub 27), Auge Ø 7, Körper Ø 18 |
 | `fahrwerk-daempfer-vl`, `-vr` | CVA-Dämpfer vorne (9) | Ø 17 × 76, senkrecht, ausgefedert | X 100,5…117,5 / ±46,5…±63,5 / 35…111 | gemessen [M1] (Lage vorläufig) | Augenabstand 69 mm ausgefedert, 51 mm eingefedert (Hub 18), Auge Ø 7, Körper Ø 17 |
 | `fahrwerk-rad-hl`, `-hr` | Räder hinten (10) | Ø 83 × 39 | Radmitte X −133 / Y ±104 / Z 41,5 | gemessen [M1] | Tamiya [P2] nennt 82 × 41 mm; Felge 60 × 35, 53 g |
@@ -386,8 +387,8 @@ Der Motor (r 18 mm) liegt jetzt neben dem Becher von E2 und der Kardanwelle, wie
 
 | Ritzel | Achsabstand | Kopfkreis Ritzel | Motor ↔ Kardanwelle/Becher | Interferenz |
 |---|---|---|---|---|
-| **25Z** (Startwert) | 28,50 mm | 16,2 mm | 4,75 mm | 43 Überschneidungen, alle gewollt, Zeitleiste ohne Fehler; `motor_welle_reserve` 0,0 mm |
-| **16Z** | 25,80 mm | 10,8 mm | **2,05 mm** | 43 Überschneidungen, dieselben Paare, Zeitleiste ohne Fehler |
+| **25Z** (Startwert) | 28,50 mm | 16,2 mm | 4,75 mm | 47 Überschneidungen, alle gewollt, Zeitleiste ohne Fehler; `motor_welle_reserve` 0,0 mm |
+| **16Z** | 25,80 mm | 10,8 mm | **2,05 mm** | 47 Überschneidungen, dieselben Paare, Zeitleiste ohne Fehler |
 
 Der Motorhalter muss das Zahnspiel über einen Bogen um die Kegelritzelwelle einstellen (wie die Lochreihe A–D des TT-02B-Halters D9, [A1] S. 19); der Achsabstand bleibt dabei gleich.
 
@@ -408,48 +409,51 @@ Der Nutzer hat am Bausatz **27° geprüft: geht** (klemmt nicht, springt nicht h
 
 ### Knochen N3 über den Federweg
 
-Der Knochen schiebt sich in den Bechern: Der Kreuzstift kann höchstens 7,75 mm unter den Becherrand (Innentiefe 12 − Stift 4,25 vom Ende), ganz draußen sind es im Diff-Becher 4 und in der Radachse 6,5 mm weniger ([M1] § 5). Die **Summe der Einstecktiefen** beider Kreuzstifte muss also zwischen **5,0 mm** (`knochen_einsteck_min`) und **15,5 mm** (Block) liegen.
+Der Knochen schiebt sich in den Bechern. **Gemessen auf Block** (2026-12-11): Becherrand N2 bis Becherrand N1 42,7 mm, Knochen gerade und ganz eingeschoben. Mit dem Kreuzstiftabstand 58,5 mm kann der Kreuzstift also (58,5 − 42,7) / 2 = **7,9 mm** unter den Becherrand (`knochen_einsteck_max`; vorher aus Innentiefe 12 − Stift 4,25 abgeleitet 7,75 mm). Ganz draußen sind es im Diff-Becher 4 und in der Radachse 6,5 mm weniger ([M1] § 5). Die **Summe der Einstecktiefen** beider Kreuzstifte muss also zwischen **5,3 mm** (`knochen_einsteck_min`) und **15,8 mm** (Block) liegen.
 
-Die Lage der Becherränder ist gemessen bzw. abgeleitet: Diff-Becher N2 bei Y ±34 (Rand zu Rand 68), Radachse N1 aus Spur, Felgenbreite und Lage im Rad (`n1_rand_h_y` = 74,9, `n1_rand_v_y` = 76,4). Die Kreuzstifte liegen auf den Becherachsen, der Knochen ist gerade. In Konstruktionslage stecken beide Stifte hinten gleich tief: `gelenk_becher` = **7,81 mm**, `diff_abtrieb_y` = 26,19 mm.
+**Lage der Becherränder:** Diff-Becher N2 bei Y ±34 (Rand zu Rand 68, gemessen). Die Radachse N1 folgt aus Spur, Felgenbreite und Lage im Rad. Nach dieser Messkette läge ihr Becherrand hinten bei Y ±74,9; in Konstruktionslage blieben nur 0,18 mm bis Block, über den Federweg ginge der Knochen um bis zu 1,8 mm (hinten) bzw. 0,3 mm (vorne) auf Block. Beim Original geht er nicht auf Block, die Kette hat also einen Fehler; am unsichersten ist die Lage des Rads auf der Radachse (Felgentiefe bis zur Sechskant-Aufnahme). Das Original ist nicht zusammengebaut und kann nicht direkt gemessen werden.
+
+**Schätzung (Nutzerentscheidung 2026-12-11):** Die Radachse sitzt vorne und hinten **2,5 mm weiter außen** (`radachse_lage_schaetzung`), Becherrand hinten bei Y ±77,4, vorne ±78,9. Die Spur bleibt 208 / 217 mm. Begründung: Eine Verschiebung um Δ macht jede Summe der Einstecktiefen um Δ kleiner. Δ ≥ 2,3 mm hält hinten 0,5 mm bis Block, Δ ≤ 4,7 mm hält den Knochen hinten sicher in den Bechern. 2,5 mm liegt am unteren Ende, also am nächsten an der Messung, mit Luft bis Block. Das Gewindeende der Radachse liegt damit 0,4 mm innerhalb der Felgenaußenkante. **Beim ersten Zusammenbau prüfen** (Messpunkt 1).
+
+Die Kreuzstifte liegen auf den Becherachsen, der Knochen ist gerade. In Konstruktionslage stecken beide Stifte hinten gleich tief: `gelenk_becher` = **6,56 mm**, `diff_abtrieb_y` = 27,44 mm.
 
 | Prüfmaß | hinten | vorne | Soll |
 |---|---|---|---|
-| Summe Einstecktiefen statisch | 15,62 mm | 14,12 mm | 5,0…15,5 |
-| größte Summe über den Federweg (Welle waagerecht) | 17,60 mm | 16,10 mm | ≤ 15,5 |
-| kleinste Summe (ausgefedert) | 10,04 mm | 9,62 mm | ≥ 5,0 |
-| **Reserve bis Block** (`knochen_block_*`) | **−2,10 mm** | **−0,60 mm** | ≥ 0 |
-| Reserve bis ganz draußen (`knochen_raus_*`) | 5,04 mm | 4,62 mm | ≥ 0 |
+| Summe Einstecktiefen statisch | 13,12 mm | 11,62 mm | 5,3…15,8 |
+| größte Summe über den Federweg (Welle waagerecht) | 15,10 mm | 13,60 mm | ≤ 15,8 |
+| kleinste Summe (ausgefedert) | 7,54 mm | 7,12 mm | ≥ 5,3 |
+| **Reserve bis Block** (`knochen_block_*`) | **0,70 mm** | 2,20 mm | ≥ 0 |
+| Reserve bis ganz draußen (`knochen_raus_*`) | 2,24 mm | 1,82 mm | ≥ 0 |
+| Reserve bis Block statisch hinten (`knochen_block_statisch_h`) | 2,68 mm | – | ≥ 0 |
 
-**Befund: Der Knochen geht nach der Messkette auf Block.** Hinten schon in Konstruktionslage (`knochen_block_statisch_h` = −0,12 mm), beim Einfedern durch die Waagerechte um bis zu 2,1 mm. Das kann so nicht stimmen: Beim Original liegt die Welle fast waagerecht, und mit denselben Maßen (Becherränder 40,9 mm auseinander) müsste der Knochen dort 17,6 mm tief stecken, also 2,1 mm mehr als möglich. **Die Messkette hat einen Fehler von mindestens 2 mm.** In Frage kommen die Lage der Radachse im Rad (`radachse_gewinde_innen` aus Felgentiefe und B4), der Abstand der Diff-Becherränder (68) und die Innentiefe der Becher.
-
-Das Skelett zeigt den Befund als Prüfmaß, ändert aber nichts an Spur, Antriebshöhe oder Getriebe. **Vor dem Nachziehen von Hinter- und Vorderachse direkt messen** (Messpunkt 1): am zusammengebauten Original-Hinterachsgetriebe mit Knochen, Radachse und Rad den Abstand der Becherränder N2 ↔ N1 waagerecht und ob der Knochen dort noch Längsspiel hat. Die Hinterachse prüft den Gelenkabstand dann mit ihrer echten Kinematik (Querlenker statt senkrecht geführtem Rad).
+Alle Prüfmaße sind positiv. Die Werte gelten für ein senkrecht geführtes Rad; die Hinterachse prüft den Gelenkabstand mit ihrer echten Kinematik (Querlenker) gegen `knochen_*`.
 
 ## Interferenzprüfung (MECH-SKE-010)
 
-Fusion `analyzeInterference` über alle 39 Hüllkörper-Komponenten (+ Root), ohne bloß berührende Flächen, Version 18. Ergebnis mit 25Z und mit 16Z: **43 Überschneidungen, alle gewollt, 0 ungewollt.** Geprüft sind die statischen Hüllkörper und die Bewegungsräume der Räder, der Antriebswellen und der Radachsen über Federweg und Lenkeinschlag. Im 4WD-Bauraum (Vorderachsgetriebe, Antriebswellen vorne, vorderer Becher der Kardanwelle) gibt es außer den gewollten Fällen keine Überschneidung. Damit ist auch MECH-FZG-002 nachgewiesen.
+Fusion `analyzeInterference` über alle 39 Hüllkörper-Komponenten (+ Root), ohne bloß berührende Flächen, Version 19. Ergebnis mit 25Z und mit 16Z: **47 Überschneidungen, alle gewollt, 0 ungewollt.** Geprüft sind die statischen Hüllkörper und die Bewegungsräume der Räder, der Antriebswellen und der Radachsen über Federweg und Lenkeinschlag. Im 4WD-Bauraum (Vorderachsgetriebe, Antriebswellen vorne, vorderer Becher der Kardanwelle) gibt es außer den gewollten Fällen keine Überschneidung. Damit ist auch MECH-FZG-002 nachgewiesen.
 
 Beim ersten Lauf nach der Umstellung überschnitt sich der XT60 mit dem Vorderachsgetriebe (721 mm³): Das Getriebe reicht mit dem gemessenen `getriebe_eingang` bis X 80,4. Der XT60 liegt jetzt mindestens 1 mm neben dem Getriebe (`xt60_y`).
 
 | Überschneidung | Anzahl | Volumen je Fall | Begründung (gewollt) |
 |---|---|---|---|
 | Rad ↔ eigener Bewegungsraum | 4 | 167 729–211 014 mm³ | Das Rad liegt im eigenen Bewegungsraum. |
-| Rad ↔ Wellenraum, Radraum ↔ Wellenraum | 8 | 31 508–50 110 mm³ | Der Bewegungsraum von Welle und Radachse liegt teilweise im Rad. |
-| Radachse ↔ Rad, ↔ Radraum, ↔ Wellenraum | 12 | 6 151–9 919 mm³ | Radachse N1 sitzt in der Radnabe; der Wellenraum enthält die Radachse. |
-| Antriebswelle ↔ Radachse | 4 | 415–514 mm³ | Gelenk: Knochen im Becher von N1. |
+| Rad ↔ Wellenraum, Radraum ↔ Wellenraum | 8 | 33 818–56 513 mm³ | Der Bewegungsraum von Welle und Radachse liegt teilweise im Rad. |
+| Radachse ↔ Rad, ↔ Radraum, ↔ Wellenraum | 12 | 6 719–9 919 mm³ | Radachse N1 sitzt in der Radnabe; der Wellenraum enthält die Radachse. |
+| Antriebswelle ↔ Radachse | 4 | 333–432 mm³ | Gelenk: Knochen im Becher von N1. |
+| Antriebswelle ↔ Rad hinten, ↔ Radraum hinten | 4 | 3,6 mm³ | Das Kugelende des Knochens steckt im Becher von N1, und der liegt im Rad (Version 19: Gelenk 1,25 mm weiter außen). Vorne ist das Rad schmaler, dort keine Überschneidung. |
 | Antriebswelle ↔ eigener Wellenraum | 4 | 3 707–3 722 mm³ | Die Welle liegt in ihrem Bewegungsraum. |
-| Antriebswelle ↔ Achsgetriebe, Wellenraum ↔ Achsgetriebe | 8 | 514–800 mm³ | Knochen im Diff-Becher N2. |
+| Antriebswelle ↔ Achsgetriebe, Wellenraum ↔ Achsgetriebe | 8 | 432–651 mm³ | Knochen im Diff-Becher N2. |
 | Rutschkupplung ↔ Zahnradabdeckung | 1 | 22 747 mm³ | Die Abdeckung umschließt Hauptzahnrad und Mitnehmer. |
 | Motorritzel ↔ Zahnradabdeckung | 1 | 2 473 mm³ | Die Abdeckung umschließt das Ritzel. |
 | Motorritzel ↔ Rutschkupplung | 1 | 306 mm³ | Zahneingriff; die Überschneidung kommt aus dem Zuschlag der Hüllkörper. |
 
-Weggefallen gegenüber Version 10: Antriebswelle ↔ Rad (das Gelenk liegt jetzt weiter innen), Kardanwelle ↔ Zahnradabdeckung und Rutschkupplung ↔ Kardanwelle (der Becher von E2 liegt vor der Abdeckung).
+Weggefallen gegenüber Version 10 (in Version 19 hinten wieder da, siehe oben): Antriebswelle ↔ Rad (das Gelenk lag in Version 18 weiter innen), Kardanwelle ↔ Zahnradabdeckung und Rutschkupplung ↔ Kardanwelle (der Becher von E2 liegt vor der Abdeckung).
 
 Engste Abstände ohne Überschneidung (Fusion `measureMinimumDistance`, 25Z, in Klammern 16Z):
 
 | Hüllkörper | Abstand |
 |---|---|
 | Akku ↔ XT60 | 0,50 mm |
-| Antriebswelle hinten ↔ Rad hinten | 0,63 mm |
 | XT60 ↔ Vorderachsgetriebe | 1,00 mm |
 | Servo ↔ Vorderachsgetriebe | 1,50 mm |
 | Motor ↔ Zahnradabdeckung | 2,00 mm (Bauraum Motorhalter ab der Innenseite der Wand) |
@@ -462,7 +466,7 @@ Engste Abstände ohne Überschneidung (Fusion `measureMinimumDistance`, 25Z, in 
 | Motor ↔ Empfänger | 5,22 mm (16Z: 7,53 mm) |
 | Akku-Entnahmeweg ↔ Kardanwelle | 6,25 mm |
 | Akku ↔ Kardanwelle | 6,53 mm |
-| Dämpfer vorne ↔ Wellenraum vorne | 9,54 mm |
+| Dämpfer vorne ↔ Wellenraum vorne | 9,91 mm |
 | UBEC ↔ Servo | 9,75 mm |
 | Dämpfer hinten ↔ Wellenraum hinten | 10,50 mm |
 
@@ -494,7 +498,7 @@ Der Umriss folgt den Hüllkörpern, die auf der Platte sitzen:
 
 ## Schwerpunkt (MECH-SKE-016)
 
-Hüllkörper mit Masse, Werte aus Fusion (`physicalProperties`, Version 18). Alle anderen Körper haben das Material `masse-null`. Der Schwerpunkt wird über das **ganze Design** bestimmt (`rootComponent.getPhysicalProperties`):
+Hüllkörper mit Masse, Werte aus Fusion (`physicalProperties`, Version 19, gleich wie Version 18). Alle anderen Körper haben das Material `masse-null`. Der Schwerpunkt wird über das **ganze Design** bestimmt (`rootComponent.getPhysicalProperties`):
 
 | Hüllkörper | Masse | Status |
 |---|---|---|
@@ -568,27 +572,27 @@ Hinten wären es mit 35 mm nur 1,30. **Nutzerentscheidung 2026-12-10 (Variante 1
 
 ## Parametertest (MECH-SKE-001)
 
-`radstand` = 280 mm und `spurbreite` = 220 mm gesetzt (Version 18 vor dem Speichern): Zeitleiste (327 Elemente) ohne Fehler und Warnungen, Räder, Getriebe, Dämpfer, Servo, Kardanwelle, Wellen und Bewegungsräume folgen. Die Prüfmaße zeigen, was mit den festen Bausatzteilen nicht mehr passt: `kardan_spiel` = +14,0 mm (E1 zu kurz), `knochen_raus_h` = −0,96 mm (der Knochen fällt hinten ausgefedert aus dem Becher), `radachse_v_spiel` = +4,5 mm. Danach auf 266 / 208 mm zurückgesetzt: wieder ohne Fehler, alle Prüfmaße wie oben.
+`radstand` = 280 mm und `spurbreite` = 220 mm gesetzt (Version 18 vor dem Speichern, mit Version 19 wiederholt): Zeitleiste (327 Elemente) ohne Fehler und Warnungen, Räder, Getriebe, Dämpfer, Servo, Kardanwelle, Wellen und Bewegungsräume folgen. Die Prüfmaße zeigen, was mit den festen Bausatzteilen nicht mehr passt: `kardan_spiel` = +14,0 mm (E1 zu kurz), `knochen_raus_h` = −3,76 mm in Version 19 (Version 18: −0,96 mm; der Knochen fällt hinten ausgefedert aus dem Becher), `radachse_v_spiel` = +4,5 mm. Danach auf 266 / 208 mm zurückgesetzt: wieder ohne Fehler, alle Prüfmaße wie oben.
 
 Weiterer Test: `ritzel_zaehne` = 16 (siehe [Zahnebene](#zahnebene-ritzel-und-motor)), ohne Zeitleistenfehler.
 
 ![Parametertest mit 280/220 mm](images/skelett-parametertest-280-220.png)
 
-*Bild aus Version 8 (vor der Messung). Der Test wurde mit Version 18 wiederholt; das Bild ist nicht neu aufgenommen, weil sich am Verhalten (Räder und Hüllkörper folgen) nichts geändert hat.*
+*Bild aus Version 8 (vor der Messung). Der Test wurde mit Version 18 und 19 wiederholt; das Bild ist nicht neu aufgenommen, weil sich am Verhalten (Räder und Hüllkörper folgen) nichts geändert hat.*
 
 ## Offene Punkte und Hinweise für die nächsten Baugruppen
 
 **Messpunkte** (Stand nach der Messung vom 2026-12-10, [M1]):
-1. **Knochen eingebaut (neu, vor Hinter- und Vorderachse):** Am zusammengebauten Original-Hinterachsgetriebe mit Knochen N3, Radachse N1 und Rad den waagerechten Abstand der Becherränder N2 ↔ N1 messen und prüfen, ob der Knochen dort Längsspiel hat. Die Messkette ergibt 2,1 mm zu wenig Platz (siehe [Knochen](#knochen-n3-über-den-federweg)).
+1. **Lage der Radachse (geschätzt, beim ersten Zusammenbau prüfen):** `radachse_lage_schaetzung` = 2,5 mm. Prüfen, ob der Knochen in Fahrlage Längsspiel hat und beim Einfedern nicht auf Block geht; dabei den Abstand der Becherränder N2 ↔ N1 messen (Modell hinten 43,4 mm waagerecht, Block bei 42,7 mm gerade).
 2. 🔧 **Knochen N3 bei 30°:** 27° sind geprüft. Hinten werden mit 41 mm Federweg ausgefedert 29,5° erreicht.
 3. **Motor und Ritzel:** Wellenlänge des Motors (15 mm laut [E2]), Zahnbreite und Bund des Ritzels; `motor_welle_reserve` ist 0,0 mm.
 4. Übrige vorläufige Maße (rote Hüllkörper): Regler, UBEC, XT60, Ritzelbreite, Wand und Zuschlag der eigenen Achsgetriebe. Liste in `docs/messwerte-bausatz.md`, „Noch zu messen“.
 
 **Hinweise:**
-- **Hinterachse:** Getriebe, Lagerbock und Zahnradraum mit `getriebe_eingang` 68,4, Lagerabstand 22,7 (Mitte zu Mitte) und Zahnebene X −99,1 neu auslegen; `diff_abtrieb_y` ist jetzt 26,19 mm (vorher fest 31,86), Diff-Becher N2 bei Y ±34; Federweg 41 mm (`federweg_h`), Prüfstellungen neu bestimmen; Gelenkabstand mit der echten Kinematik gegen `knochen_*` prüfen.
+- **Hinterachse:** Getriebe, Lagerbock und Zahnradraum mit `getriebe_eingang` 68,4, Lagerabstand 22,7 (Mitte zu Mitte) und Zahnebene X −99,1 neu auslegen; `diff_abtrieb_y` ist jetzt 27,44 mm (vorher fest 31,86), Diff-Becher N2 bei Y ±34; Federweg 41 mm (`federweg_h`), Prüfstellungen neu bestimmen; Gelenkabstand mit der echten Kinematik gegen `knochen_*` prüfen.
 - **Mittelantrieb:** Zahnebene X −99,1 statt −105,5, Motorflansch X −88,1 (Motorhalter = Vorderwand). Motor ↔ Becher E2 bei 16Z nur 2,05 mm. Eine Rutschkupplung braucht mehr Platz auf E2 (`rk_luft` −9 mm).
 - **Vorderachse:** Becheröffnung E2 vorne bei X +64,6; Vorderachsgetriebe bis X 80,4; Dämpfer 69 / 51 mm.
-- **Lenkung:** Das äußere Gelenk der vorderen Welle liegt 5,79 mm innerhalb der angenommenen Lenkachse (`lenkgelenk_versatz`); `lenkachse_versatz` = 20 mm ist eine Annahme.
+- **Lenkung:** Das äußere Gelenk der vorderen Welle liegt 4,54 mm innerhalb der angenommenen Lenkachse (`lenkgelenk_versatz`); `lenkachse_versatz` = 20 mm ist eine Annahme.
 - **Dämpfer** sind vereinfacht senkrecht bei Y ±55 mm und ausgefedert modelliert (hinten bis Z 137). Die echte Lage legen Querlenker und Dämpferbrücken fest.
 - Federweg-Aufteilung (2/3 ein, 1/3 aus), `lenkwinkel_max` und `lenkachse_versatz` sind Annahmen aus dem Anforderungsdokument.
 
@@ -599,3 +603,4 @@ Weiterer Test: `ritzel_zaehne` = 16 (siehe [Zahnebene](#zahnebene-ritzel-und-mot
 - **Review 1** (2026-10-28, Design-Version 9): Bauraum für den Motorhalter (`motorhalter_dicke`, Motor und Elektronik rechts 4 mm nach vorne), Bilanz auf E2 mit Lager BB2 und Mitnehmer GB3 (`e2_lager_b`, `e2_mitnehmer_l`, `rk_serie_luft` −12 → −24 mm), Kommentare `getriebe_eingang` und `e2_frei` ehrlich formuliert, Nutzerentscheidung „Antriebsachse bleibt hoch“ eingearbeitet.
 - **Review 2** (2026-10-28, Design-Version 10): `rk_luft` zählt vorderes Lager BB2 und Mitnehmer GB3 mit (+3 → −9 mm), Kommentare `getriebe_vor_achse` und `rk_l` angeglichen; MECH-SKE-008 „teilweise erfüllt“ nach Nutzerentscheidung (Abnahme mit `motor_welle_reserve` < 0); Komponentenzahl genau angegeben (39 Hüllkörper + Root).
 - **Messwerte** (2026-12-10, Design-Version 18): Maße des Bausatzes eingearbeitet ([M1]). Antriebsstrang (E1, E2, Lager, Zahnebene, Diff-Becher), Knochen, Radachsen, Räder, Dämpfer und Radmassen gemessen statt vorläufig; Federweg hinten 41 mm (`federweg_h`); Hauptzahnrad zwischen den Lagern von E2, Motorhalter als Vorderwand der Abdeckung (`motor_welle_reserve` −3,0 → 0,0 mm); XT60 neben das längere Vorderachsgetriebe; neue Prüfmaße `knochen_*` und `hebel_*`; entfernt `rk_serie_luft`, `daempfer_augen`, `daempfer_feder_h`, `daempfer_feder_v`.
+- **Knochenlage** (2026-12-11, Design-Version 19): Blocklänge des Knochens gemessen (Becherränder 42,7 mm, `knochen_einsteck_max` 7,75 → 7,9 mm); Lage der Radachse um 2,5 mm nach außen geschätzt (`radachse_lage_schaetzung`, neu), weil der Knochen nach der Messkette auf Block ginge. `knochen_block_h` −2,10 → 0,70 mm, `diff_abtrieb_y` 26,19 → 27,44 mm; Interferenz 47 gewollte Überschneidungen.
