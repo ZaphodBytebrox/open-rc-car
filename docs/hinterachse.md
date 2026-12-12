@@ -1,9 +1,9 @@
 # Hinterachse
 
 - **Anforderungen:** `docs/anforderungen/hinterachse.md` (Kürzel HAC, Fassung 2)
-- **Fusion:** Projekt „open-rc-car“, Design „open-rc-car-hinterachse“, **Version 16** (Fassung 2 mit den Messwerten des Bausatzes, nach Review 1 der Fassung 2), abgeleitet von „open-rc-car-skelett“ **v21** (maßgleich mit v19; v20 = Radstand-Test 280 mm) und „open-rc-car-grundplatte“ **v12**. Version 15 war der Stand vor dem Review. Fassung 1 (vorläufige Maße) sind die Versionen 5 bis 14; ihre Dokumentation steht in der Git-Historie (PR #9, Nachträge aus „Mittelantrieb“ in PR #10).
-- **Exporte (alle aus dem Stand von Version 16, unmittelbar vor dem Speichern exportiert):** `cad/fusion/hinterachse.f3d`, `cad/step/hinterachse.step` (11 Druckteil-Komponenten, 12 Körper), 12 STL in `print/stl/` (bytegleich mit Version 14 die vier Querlenkerböcke)
-- **Stand:** 2026-12-12 (Version 16)
+- **Fusion:** Projekt „open-rc-car“, Design „open-rc-car-hinterachse“, **Version 17** (Fassung 2 mit den Messwerten des Bausatzes, nach Review 1 der Fassung 2; Version 17 = Version 16 ohne die Mittelantriebs-Reste aus Fassung 1, siehe [Vorgaben an die nächsten Baugruppen](#vorgaben-an-die-nächsten-baugruppen)), abgeleitet von „open-rc-car-skelett“ **v21** (maßgleich mit v19; v20 = Radstand-Test 280 mm) und „open-rc-car-grundplatte“ **v12**. Version 15 war der Stand vor dem Review. Fassung 1 (vorläufige Maße) sind die Versionen 5 bis 14; ihre Dokumentation steht in der Git-Historie (PR #9, Nachträge aus „Mittelantrieb“ in PR #10).
+- **Exporte:** `hinterachse.f3d` und `hinterachse.step` aus Version 17, die 12 STL aus Version 16 (in Version 17 neu exportiert und bytegleich): `cad/fusion/hinterachse.f3d`, `cad/step/hinterachse.step` (11 Druckteil-Komponenten, 12 Körper), 12 STL in `print/stl/` (bytegleich mit Version 14 die vier Querlenkerböcke)
+- **Stand:** 2026-12-12 (Version 17)
 
 > **Review 1 der Fassung 2 (2026-12-12), eingearbeitet in Version 16:** Lippe am Lagerbock fehlte in Version 15 im Modell (nur als Prüfmaß gerechnet) und ist jetzt modelliert; Einsatzbohrung für die Lagerbock-Schrauben 7,5 statt 6 mm tief (M3 × 35 stieß auf); Schraubenachse auf Z 32,2 gehoben (vorher 0,9 mm Wand unter dem Einsatz); STEP mit allen 12 Körpern; Radstand-Test wiederholt; Knochen-Einstecktiefe genau gerechnet; Festlager einseitig (Nutzerentscheidung 2026-12-12).
 
@@ -131,7 +131,7 @@ Der Mitnehmer GB3 (Ø 12 × 11,6, X −86,1…−97,7) ist nicht als eigener Hü
   - `drehraum` ↔ Motor: 459,7 mm³. Der Skelett-Motor (Flansch X −88,1) ragt 1,7 mm in den Raum zwischen den Lagern, der bis r 23,6 als frei gilt. Dort liegt in Wirklichkeit nur der Mitnehmer GB3 (Ø 12); GB5 hält 8 mm zum Motor. Der Drehraum ist der Bauraum für eine spätere Rutschkupplung (v1 ohne).
 - **`rk_luft`:** Mitnehmer GB3 (11,6 mm) und eine Rutschkupplung (Bauraum 22 mm im Skelett) brauchen 33,6 mm, frei sind 18,7 mm: `ha_rk_luft` = **−14,9 mm** (Skelett `rk_luft` −9 mm). v1 fährt ohne Rutschkupplung (Nutzerentscheidung Mittelantrieb 2026-11-01).
 - **Zahnebene und Motor:** Mit den Messwerten liegt die Zahnebene bei X −99,1 (Skelett v19), der Motorflansch bei X −88,1; `motor_welle_reserve` = 0,0 mm (Skelett). Die Werte der Fassung 1 (X −105,5, Motor 16,5 mm nach hinten) gelten nicht mehr.
-- **Kopien der Mittelantriebs-Werte (`ha_ma_*`) und Freischnitt Ritzel:** Sie stammen aus Mittelantrieb Version 9 (alte Zahnebene) und sind noch nicht nachgezogen. Der Freischnitt `freischnitt-ritzel` (X −107,1…−103,1 bei r ≥ 18,3 um E2) schneidet bei der neuen Lage nichts mehr aus der Trommel (sie endet bei X −109,25). Er bleibt bis zum PR „Mittelantrieb“ stehen; dort werden die `ha_ma_*` neu gesetzt oder der Freischnitt entfernt.
+- **Kopien der Mittelantriebs-Werte (`ha_ma_*`) und Freischnitt Ritzel:** In **Version 17** entfernt (PR „Mittelantrieb Fassung 2“, MECH-MAN-012). Sie stammten aus Mittelantrieb Version 9 (alte Zahnebene); der Freischnitt schnitt bei der neuen Lage nichts mehr aus der Trommel, die Gehäuse-STL sind deshalb bytegleich. Das Ritzel hält ohne Freischnitt 6,2 mm zum Gehäuse. Der Mittelantrieb leitet nur noch die Favoriten-Parameter ab, Kopien gibt es keine.
 
 ## Querlenkerböcke (MECH-HAC-007)
 
@@ -339,7 +339,7 @@ Gerechnet mit der Geometrie von Version 15; die Änderungen von Version 16 am La
 
 1. Gewindeeinsätze einschmelzen: Gehäuse 16 (4 unten, 2 oben, 4 hinten, 4 in der rechten Hälfte für die Verschraubung, 2 vorne für den Lagerbock), Böcke je 2, Querlenker je 1, Radträger je 1, Brücke 2.
 2. E2 vormontieren: vorderes Lager von hinten in den Lagerbock drücken, bis der Außenring an der Lippe anliegt. E2 von vorne durch Lippe und Lager stecken (die Becherschulter Ø 7 passt durch die Durchführung Ø 8), bis die Schulter am Innenring anliegt. Dann von hinten Mitnehmer GB3 mit Stift MA10, Hauptzahnrad GB5, hinteres Lager und Kegelritzel aufsetzen. Diff mit 2 Lagern 8x12x3,5 und je 1,5 mm Passscheiben zwischen Diff und Lager sowie E2 in die rechte Hälfte legen, Zahneingriff mit Passscheiben (Pos. 63) einstellen, linke Hälfte aufsetzen, 4 × M3 quer verschrauben.
-3. Gehäuse mit 4 × M3 × 8 Senkkopf von unten auf die Grundplatte schrauben, Lagerbock mit 2 × M3 × 35 Zylinderkopf von vorne an die Gehäusefüße schrauben. **Akku dafür herausnehmen:** Vor der linken Schraube liegt der Akku (ab X −69,0, also nur 11,9 mm vor dem Schraubenauge); ohne Akku ist der Weg bis zum Akkuanschlag 51 mm frei (Schraube 35 mm + Kopf + Inbus passen). Die rechte Schraube ist auch mit Motor frei (Motor erst ab Z 38,6).
+3. Gehäuse mit 4 × M3 × 8 Senkkopf von unten auf die Grundplatte schrauben, Lagerbock mit 2 × M3 × 35 Zylinderkopf von vorne an die Gehäusefüße schrauben. **Akku dafür herausnehmen:** Vor der linken Schraube liegt der Akku (ab X −69,0, also nur 11,9 mm vor dem Schraubenauge); ohne Akku ist der Weg bis zum Akkuanschlag 51 mm frei (Schraube 35 mm + Kopf + Inbus passen). Die rechte Schraube ist nur zugänglich, solange der Motorhalter des Mittelantriebs nicht eingebaut ist: Dessen Fuß 3 steht auf dem dritten Loch des Lochbilds ca. 1 mm vor dem Kopf (Mittelantrieb, Nutzerentscheidung 2026-12-12). Also vor dem Motorhalter einbauen.
 4. Dämpferbrücke mit 4 × M3 × 10 an die Gehäuserückseite, Kugelköpfe vorne einschrauben, Dämpfer oben mit M3 × 20 + Distanz 1,5 mm + Stoppmutter.
 5. Radträger: Lager einpressen, Radachse N1 durchstecken, Kugelkopf einschrauben, mit M3 × 25 + Stoppmutter in die Gabel des Querlenkers.
 6. Querlenker mit Stift 3 × 40 zwischen die beiden Böcke, Böcke mit je 2 × M3 × 8 Senkkopf von unten verschrauben.
@@ -347,7 +347,7 @@ Gerechnet mit der Geometrie von Version 15; die Änderungen von Version 16 am La
 
 **Wartung:**
 - **Querlenker, Radträger oder Bock tauschen:** Dämpfer unten lösen, Sturzstange abziehen, die 4 Bockschrauben von unten lösen. Getriebegehäuse, Brücke und Oberdeck bleiben montiert.
-- **Diff ausbauen:** Akku herausnehmen, Oberdeck-Schrauben (2), Brücke (4) und Lagerbock (2) lösen, Gehäuse von unten (4) lösen, abnehmen, Hälften trennen. Die Grundplatte wird dabei nicht zerlegt.
+- **Diff ausbauen:** Akku herausnehmen, Oberdeck-Schrauben (2) lösen, Motor, Rahmen und Motorhalter des Mittelantriebs ausbauen (für die rechte Lagerbock-Schraube, `docs/mittelantrieb.md`), Brücke (4) und Lagerbock (2) lösen, Gehäuse von unten (4) lösen, abnehmen, Hälften trennen. Die Grundplatte wird dabei nicht zerlegt.
 - **Hauptzahnrad tauschen:** wie beim Diff das Gehäuse abnehmen und öffnen, E2 mit Lagerbock herausnehmen, Kegelritzel und hinteres Lager nach hinten abziehen, dann GB5 und GB3 nach hinten abziehen. Der Lagerbock bleibt dabei auf E2.
 
 ## Fräsbarkeit (MECH-HAC-013, MECH-HAC-022)
@@ -382,14 +382,13 @@ Fast alle Maße sind seit dem 2026-12-10 gemessen. Offen:
   - Zahnradraum zwischen den E2-Lagern X −105,1…−86,4 (18,7 mm), darin GB3 und GB5 (Zahnebene X −99,1). Kein Platz für eine Rutschkupplung (v1 ohne).
   - Der **Lagerbock** (X −109,25…−80,9, Y ±18,3, Z 29…64,15; Fuß und Schienen unter GB5 bis Z 37,3) liegt in der Hülle der Zahnradabdeckung. Die Abdeckung muss ihn umschließen oder integrieren, die zwei Schrauben M3 × 35 von vorne (Y ±12,5 / Z 32,2) zugänglich lassen und vor den Schraubenaugen einen Schrauben- und Werkzeugweg von ca. 40 mm in X freihalten (links ist dieser Weg nur ohne Akku frei, Vorgabe auch an „Elektronikhalter“: Akkuanschlag nicht näher als X −30) und darf ihn nicht berühren. Der Motor hält 2,95 mm zum Lagerring (Skelett-Lage, 25Z); bei kleineren Ritzeln wird es enger (Motor näher an E2), das prüft „Mittelantrieb“.
   - Die Rückwand der Abdeckung liegt am Ritzelhals (Ø 24,8, Vorderkante X −105,1) bzw. an der Trommel.
-  - `ha_ma_*` und der Freischnitt Ritzel (aus Mittelantrieb Version 9) nachziehen oder entfernen.
-  - Die Ableitung der Hinterachse im Mittelantrieb steht auf v12 und ist veraltet; sie muss wie hier neu angelegt werden.
+  - Umgesetzt in Mittelantrieb Fassung 2 (`docs/mittelantrieb.md`, Ableitung von Hinterachse v17): Abdeckung mit Rückwand bis auf den Lagerbock, Rahmen um den Becher von E2 mit Schürze vor dem Lagerbock (Durchgänge Ø 6,5 für die Schraubenköpfe); `ha_ma_*` und Freischnitt sind entfernt (Version 17).
 - **Karosseriehalter und Rammschutz:** Dämpferbrücke jetzt bis Z 117,3 (vorher 108,9), Dämpfer X −175,3…−157,3 / |Y| 45,9…81,7 / Z 23,8…113,8 (vorher bis Z 109). Lochbilder Rammschutz und Karosseriehalter (X −169,35) liegen 6,6 mm hinter der Brücke (vorher 6,85). Karosseriehöhe über den Dämpfern prüfen.
 - **Vorderachse:** gleiche Bauart möglich; das Getriebe lässt sich spiegeln, siehe oben.
 
 ## Parameterliste (Benutzerparameter)
 
-265 Benutzerparameter mit Präfix `ha_`, jeder mit Kommentar (Quelle; „gemessen“, „belegt“, „vorläufig“, „geschätzt“ oder „abgeleitet“). Skelett-Parameter stehen ohne `_Ref`/`_Ref1`. Werte in Konstruktionslage, direkt aus Fusion ausgelesen (Version 16). Die `ha_kn_*` sind Hilfsgrößen der Knochen-Rechnung (ohne Einheit, Zahlenwert in mm). **Prüfmaße** (`ha_radhub`, `ha_gelenk_*`, `ha_rand_abstand`, `ha_knochen_*`, `ha_wellenwinkel`, `ha_vorspur_ist`, `ha_sturz_ist`, `ha_daempfer_reserve`, `ha_hebel`, `ha_hals_l`, `ha_rk_luft`, `ha_e2_tr_luft`, `ha_e2_lager_frei`, `ha_hz_raum`, `ha_hz_fehl`, `ha_diff_lippe`, `ha_lb_lippe`) steuern nichts im Modell. Kommentare aus Fassung 1 sind teilweise noch ohne Umlaute geschrieben.
+259 Benutzerparameter mit Präfix `ha_` (Version 17; die 6 `ha_ma_*` der Fassung 1 sind entfernt), jeder mit Kommentar (Quelle; „gemessen“, „belegt“, „vorläufig“, „geschätzt“ oder „abgeleitet“). Skelett-Parameter stehen ohne `_Ref`/`_Ref1`. Werte in Konstruktionslage, direkt aus Fusion ausgelesen (Version 16; in Version 17 unverändert bis auf die entfernten `ha_ma_*`). Die `ha_kn_*` sind Hilfsgrößen der Knochen-Rechnung (ohne Einheit, Zahlenwert in mm). **Prüfmaße** (`ha_radhub`, `ha_gelenk_*`, `ha_rand_abstand`, `ha_knochen_*`, `ha_wellenwinkel`, `ha_vorspur_ist`, `ha_sturz_ist`, `ha_daempfer_reserve`, `ha_hebel`, `ha_hals_l`, `ha_rk_luft`, `ha_e2_tr_luft`, `ha_e2_lager_frei`, `ha_hz_raum`, `ha_hz_fehl`, `ha_diff_lippe`, `ha_lb_lippe`) steuern nichts im Modell. Kommentare aus Fassung 1 sind teilweise noch ohne Umlaute geschrieben.
 
 | Parameter | Ausdruck | Wert | Kommentar |
 |---|---|---|---|
@@ -615,12 +614,6 @@ Fast alle Maße sind seit dem 2026-12-10 gemessen. Offen:
 | `ha_hz_raum_pruef` | `( ha_hz_raum + abs(ha_hz_raum) ) / 2` | 18,70 mm | Pruefmass mit Schutz: = ha_hz_raum fuer ha_hz_raum > 0, sonst 0; steuert die Breite des Huellkoerpers hinterachse-hauptzahnrad/drehraum, eine Extrusion mit 0 mm schlaegt fehl, so wird ein Zahnradraum <= 0 als Fehler in der Zeitleiste sichtbar (Review 2) |
 | `ha_hz_x0` | `ha_gh_hals_x` | −105,10 mm | abgeleitet: Beginn des Zahnradraums auf E2 = Vorderseite hinteres E2-Lager bzw. Lagerhals (Huellkoerper hinterachse-hauptzahnrad) |
 | `ha_e2h_spiel` | `ha_lager_spiel` | 0,10 mm | Passung hinterer E2-Lagersitz: = ha_lager_spiel; seit Fassung 2 Loslager (Festlager ist das vordere Lager an der Lippe des Lagerbocks) |
-| `ha_ma_winkel` | `15 deg` | 15,00° | Schnittstelle Mittelantrieb (Kopie, von Hand nachziehen): Motorachse um E2 nach oben gedreht (= ma_winkel), Freiraum zum Querlenkerbock rechts vorne |
-| `ha_ma_a_min` | `26.5 mm` | 26,50 mm | Schnittstelle Mittelantrieb (Kopie, von Hand nachziehen): kleinster Achsabstand Ritzel/GB5 (20Z - 0,5 mm Reserve, = ma_a_min) |
-| `ha_ma_a_max` | `29 mm` | 29,00 mm | Schnittstelle Mittelantrieb (Kopie, von Hand nachziehen): groesster Achsabstand Ritzel/GB5 (25Z + 0,5 mm Reserve, = ma_a_max) |
-| `ha_ma_ritzel_r` | `8.1 mm` | 8,10 mm | Schnittstelle Mittelantrieb (Kopie, von Hand nachziehen): Kopfkreisradius groesstes Ritzel 25Z Modul 0,6 (= ma_ritzel_r_max) |
-| `ha_ma_fs_luft` | `2 mm` | 2,00 mm | Freischnitt Ritzel an der Gehaeusetrommel: Luft zum drehenden Ritzel (MECH-MAN-008: bewegte Teile >= 2 mm, MECH-MAN-012) |
-| `ha_ma_fs_x` | `ha_hz_x0 - ha_ma_fs_luft` | −107,10 mm | abgeleitet: Hinterkante Freischnitt Ritzel (Ritzel-Hinterkante = ha_hz_x0 minus Luft) |
 | `ha_vs_ov_wand` | `1.2 mm` | 1,20 mm | Verschraubung vorne oben (Review 2 Mittelantrieb, B-N2): Mindestwand um Bohrung, Einsatz und Senkung (MECH-HAC-015) |
 | `ha_vs_ovx` | `ha_od_dx - ha_einsatz_d - ha_vs_ov_wand` | 12,80 mm | abgeleitet: Verschraubung vorne oben, X vor der Achse; hinter dem Oberdeck-Einsatz mit ha_vs_ov_wand Wand zum Einsatz M3 der Verschraubung (B-N2, vorher X = ha_od_dx) |
 | `ha_vs_ovz` | `antrieb_z + sqrt(( ha_gh_trommel_d / 2 + ha_kopf_d / 2 ) ^ 2 - ha_vs_ovx ^ 2)` | 80,09 mm | abgeleitet: Verschraubung vorne oben, Hoehe; Kopfbohrung (ha_kopf_d) liegt ganz ausserhalb der Trommel, Kopf (Durchmesser 5,5) auf dem Einschraubweg 0,25 mm ueber der Trommel (B-N2, vorher ha_vs_oz) |
@@ -677,4 +670,5 @@ Fast alle Maße sind seit dem 2026-12-10 gemessen. Offen:
 
 - **Fassung 1** (2026-10-31 bis 2026-11-02, Version 5 bis 14, PR #9 und #10): Konstruktion mit vorläufigen Maßen aus der Anleitung. Zahnradraum zwischen den E2-Lagern nur 5 mm (Fehlbetrag 3,0 mm offen bis zur Messung), Lagerbock direkt vor dem Gehäuse, Federweg 35 mm, Dämpfer 80 / 20 mm vorläufig, Hebel 1,76. Version 12 bis 14: Freischnitt Ritzel, Favoriten und verlegte Verschraubung vorne oben für den Mittelantrieb.
 - **Fassung 2** (2026-12-11/12, Version 15): Messwerte des Bausatzes (siehe Kopf).
+- **Version 17** (2026-12-12, PR „Mittelantrieb Fassung 2“): `ha_ma_*` und Freischnitt Ritzel entfernt, Geometrie unverändert.
 - **Review 1 der Fassung 2** (2026-12-12, Version 16): Lippe am Lagerbock modelliert, Einsatzbohrung Lagerbock 7,5 mm, Schraubenachse Z 32,2, STEP vollständig, Radstand-Test mit Skelett v20/v21, genaue Knochen-Rechnung, Festlager einseitig (Nutzerentscheidung).

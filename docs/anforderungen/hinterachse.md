@@ -103,7 +103,7 @@ Die angetriebene Hinterachse des 2WD-Prototyps v1: ein eigenes Getriebe- und Dif
 - Fassung 1, erledigt durch die Messung: Zahnradraum (`ha_hz_fehl` 3,0 mm), Widerspruch Kegelritzel ↔ Tellerrad-Zahnkranz, Vorgaben „Zahnebene X −105,5 / Motor 16,5 mm nach hinten“ (gemessen: Zahnebene X −99,1, Skelett v19)
 
 ## Nachweis
-Fassung 2 umgesetzt 2026-12-11/12, Review 1 eingearbeitet 2026-12-12: Fusion-Design „open-rc-car-hinterachse“ **Version 16** (Skelett v21 = v19, Grundplatte v12), Exporte aus Version 16. Einzelheiten und Messwerte in `docs/hinterachse.md`. Die Nachweise der Fassung 1 (Version 11 bis 14) stehen in der Git-Historie.
+Fassung 2 umgesetzt 2026-12-11/12, Review 1 eingearbeitet 2026-12-12: Fusion-Design „open-rc-car-hinterachse“ **Version 16** (Skelett v21 = v19, Grundplatte v12), Exporte aus Version 16. **Version 17** (PR „Mittelantrieb Fassung 2“, MECH-MAN-012): Kopien `ha_ma_*` und Freischnitt Ritzel aus Fassung 1 entfernt, Geometrie unverändert (STL bytegleich), `hinterachse.f3d`/`.step` aus Version 17; die Nachweise bleiben gültig. Einzelheiten und Messwerte in `docs/hinterachse.md`. Die Nachweise der Fassung 1 (Version 11 bis 14) stehen in der Git-Historie.
 
 | ID | Status | Nachweis |
 |---|---|---|
@@ -125,7 +125,7 @@ Fassung 2 umgesetzt 2026-12-11/12, Review 1 eingearbeitet 2026-12-12: Fusion-Des
 | MECH-HAC-016 | ✅ erfüllt / 🔧 Sprungtest | Handrechnung (Version 15): kleinste Sicherheit 3,7 (PETG) an der äußeren Querlenkerplatte bei 30 N, Lasche 3,9; Lagerbock ≥ 5,0 (Fuß mit Längsschienen), Brücke 6,2, Radträger 10, Gehäuse > 25, Böcke > 100. Querlenker bleibt Sollbruchstelle. |
 | MECH-HAC-017 | ✅ erfüllt | Stückliste: Massen Pos. 43–46, 64 aus Version 16; Pos. 61 Länge Sturzstange 50,85 mm; Pos. 63 Passscheiben (Diff 2 × 1,5 mm), Pos. 29 Unterlegscheiben (12 Stk Distanz Dämpfer), neu Pos. 89 M3 × 35 (Lagerbock); CSV 18 Spalten. Lager nur 5x11x4 und 8x12x3,5 (Pos. 14). |
 | MECH-HAC-018 | ✅ erfüllt | Aus Version 16: `cad/fusion/hinterachse.f3d`, `cad/step/hinterachse.step` (geprüft: 11 Druckteil-Komponenten, **12 Körper**), 12 STL (`hinterachse-getriebegehaeuse-links/-rechts`, `-getriebegehaeuse-lagerbock`, `-querlenker-links/-rechts`, `-radtraeger-links/-rechts`, `-querlenkerbock-*` (4), `-daempferbruecke`); Git LFS. |
-| MECH-HAC-019 | ✅ erfüllt | Montagefolge in `docs/hinterachse.md`: Querlenker, Radträger und Böcke von unten lösbar ohne Gehäuse; Diff nach Herausnehmen des Akkus (linke Lagerbock-Schraube, Review 2) und Lösen von Oberdeck, Brücke, Lagerbock und Gehäuse, ohne die Grundplatte zu zerlegen. |
+| MECH-HAC-019 | ✅ erfüllt | Montagefolge in `docs/hinterachse.md`: Querlenker, Radträger und Böcke von unten lösbar ohne Gehäuse; Diff nach Herausnehmen des Akkus (linke Lagerbock-Schraube, Review 2), Ausbau des Motorhalters des Mittelantriebs (rechte Lagerbock-Schraube, Nutzerentscheidung Mittelantrieb 2026-12-12) und Lösen von Oberdeck, Brücke, Lagerbock und Gehäuse, ohne die Grundplatte zu zerlegen. |
 | MECH-HAC-020 | ✅ erfüllt | Tiefster Punkt außer Rad und Radachse: Querlenker Z 20,86 mm, Radträger 20,98 mm (≥ 20). |
 | MECH-HAC-021 | ✅ erfüllt | Druckteile 144,6 g PETG (100 %), 136,6 g PC (≤ 150 g), Volumen 113,87 cm³ (Version 16). |
 | MECH-HAC-022 | ✅ teilweise (begründet) | Böcke, Lagerbock und Brücke 2,5D (Prüfskript), Querlenker 2,5D in X; Radträger nicht 2,5D (Vorspur fest in der Nabe, MECH-HAC-008). |
