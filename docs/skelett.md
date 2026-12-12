@@ -2,7 +2,7 @@
 
 - **Anforderungen:** `docs/anforderungen/skelett.md` (Kürzel SKE, Fassung 2)
 - **Fusion:** Projekt „open-rc-car“, Design „open-rc-car-skelett“, **Version 19** (Fassung 2 mit den Messwerten des Bausatzes vom 2026-12-10 und der geschätzten Lage der Radachse vom 2026-12-11; v18 ist der Stand vor der Schätzung, v17 derselbe Stand vor dem Angleichen der Parameterkommentare). Ältere Stände: v7–v10 Umstellung auf den TT-02B mit vorläufigen Maßen (v10 nach Review 2); v11–v16 entstanden nur für die Parametertests von Grundplatte, Hinterachse und Karosseriehalter (280 mm und zurück auf 266 mm) und sind maßgleich mit v10.
-- **Exporte:** `cad/fusion/skelett.f3d`, `cad/step/skelett.step` (beide aus Version 19)
+- **Exporte:** `cad/fusion/skelett.f3d`, `cad/step/skelett.step` (beide aus Version 19). **v20 und v21** (2026-12-12) entstanden nur für den Radstand-Test der Hinterachse (280 mm und zurück auf 266 mm); v21 ist maßgleich mit v19, die Exporte bleiben aus v19.
 - **Stand:** 2026-12-11 (Messwerte eingearbeitet [M1], Lage der Radachse geschätzt)
 
 Das Skelett ist kein Bauteil. Es ist die Bezugsgeometrie für Grundplatte, Achsen, Mittelantrieb, Lenkung und Elektronikhalter: Fahrzeugparameter, Radpositionen mit Bewegungsraum, Hüllkörper aller räumlich relevanten Bausatz- und Zukaufteile und Bauraum für den späteren 4WD-Antrieb.
