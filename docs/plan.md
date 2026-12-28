@@ -96,7 +96,7 @@ Diese Werte werden in Fusion als Benutzerparameter angelegt und können später 
 - [ ] Zukaufteile v1 bestellen (Nutzer; Ritzel-Set 50477 manuell suchen, Dichtung des Lagersatzes beim Auspacken prüfen)
 - [x] Skelettmodell in Fusion: Parameter, Radpositionen, Hüllkörper der Zukaufteile (`docs/skelett.md`)
 - [x] Skelettmodell auf die TT-02B-Maße umgestellt (2026-10-28, Fassung 2)
-- [ ] Bausatz messen (`docs/messwerte-bausatz.md`): Antriebsstrang hinten, Radachsen, Knochen, Räder und Dämpfer gemessen (2026-12-10); Kugelköpfe, Motor, Servo, Kleinteile, Karosserie und Elektronik offen. Einarbeitung je Baugruppe in eigenen PRs (Skelett zuerst)
+- [ ] Bausatz messen (`docs/messwerte-bausatz.md`): Antriebsstrang hinten, Radachsen, Knochen, Räder und Dämpfer gemessen (2026-12-10); Kugelkopf MB8, Lenkstange C3 (Ersatzmaß Pfanne), Ritzel 17Z und Becher E2 innen gemessen (2026-12-28); Motor, Ritzel 24/25Z, Servo, Spannschloss 54539 und Elektronik nach Lieferung; Karosserie vorerst geschätzt (Nutzerentscheidung 2026-12-28). Einarbeitung je Baugruppe in eigenen PRs (Skelett zuerst)
 
 ### Phase 1: Mechanik v1, 2WD-Prototyp aus dem Drucker
 Reihenfolge nach Abhängigkeiten. Für jede Baugruppe wird vorher eine Anforderungsanalyse gemacht.
