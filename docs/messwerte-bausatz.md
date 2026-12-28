@@ -2,7 +2,7 @@
 
 - **Gemessen:** 2026-12-10 vom Nutzer mit Messschieber, Teile aus dem Bausatz (Kunststoffbuchsen statt Kugellager).
 - **Bezug:** Bauanleitung 11053619 (Schritt 2 Stirnradgetriebe, Schritt 5 Differential, Radmontage).
-- **Stand:** Runden 1–3 teilweise (Antriebsstrang hinten, Radachsen, Knochen, Räder, Dämpfer). Offen siehe [Noch zu messen](#noch-zu-messen).
+- **Stand:** Runden 1–3 teilweise (Antriebsstrang hinten, Radachsen, Knochen, Räder, Dämpfer); Runde 4 am 2026-12-28 (Kugelkopf MB8, Lenkstange C3, Ritzel MA5, Becher E2 innen). Offen siehe [Noch zu messen](#noch-zu-messen).
 - **Noch nicht im Modell.** Die Werte werden baugruppenweise eingearbeitet, siehe [Einarbeitung](#einarbeitung-in-das-modell).
 
 Koordinaten wie im Skelett: X längs nach vorne, Y quer nach links, Ursprung Fahrzeugmitte zwischen den Achsen. Hinterachse bei X −133.
@@ -16,7 +16,7 @@ Reihenfolge auf E2 (Anleitung Schritt 2): **Becher – Schulter – Lager BB2 (1
 | Teil | Maß |
 |---|---|
 | E2 gesamt | 53,55 lang |
-| Becher | Ø 11,5 außen, 15,8 lang (Innentiefe nicht gemessen) |
+| Becher | Ø 11,5 außen, 15,8 lang, **Innentiefe 10** (Runde 4, 2026-12-28) |
 | Schulter | Ø 7 × 2 |
 | Welle | Ø 5, 35,75 lang (Schulter bis Wellenende), Abflachung am Ende 7 lang |
 | Querbohrung | Mitte 17,0 hinter der Becherseite der Schulter; Stift MA10 Ø 2 |
@@ -112,6 +112,42 @@ Reihenfolge auf der Radachse (Anleitung): **Lager BB2 – Stift MA10 – B4 – 
 | Auge: Bohrung / Breite / außen | 4 / 4 / 7 | 4 / 4 / 7 |
 | Ø Körper / Feder | 17 / 15,5 | 18 / 16,5 |
 
+## 8 Kugelkopf, Lenkstange, Ritzel (Runde 4, 2026-12-28)
+
+Gemessen vom Nutzer mit Messschieber, Teile aus dem Bausatz.
+
+**Kugelkopf MB8** (5-mm-Kugelkopf mit Sechskant, Tamiya 50592; derselbe Typ wie Pos. 62):
+
+| Maß | Wert |
+|---|---|
+| Kugel Ø | 4,73 |
+| Sechskant Schlüsselweite | 5,55 (SW 5,5) |
+| Unterseite Sechskant bis Kugelspitze | 6,9 |
+| → Kugelmitte über Auflage | **4,5** (6,9 − 4,73 / 2) |
+| Gewinde | M3 (außen 2,9), 5 lang |
+| Höhe Sechskant | nicht gemessen |
+
+**Lenkstange C3** (Kunststoff, Kugelpfannen eingeformt; Ersatzmaß für die Pfannen von 54539, die noch nicht geliefert sind):
+
+| Maß | Wert |
+|---|---|
+| Auge außen Ø | 8 |
+| Auge Höhe (in Richtung der Kugelachse) | 6 |
+| Kugelmitte zu Kugelmitte | 63,5 |
+| Auf MB8 gedrückt: Unterseite Sechskant bis Oberkante Auge | 7,5 → Auge 0,6 über der Kugelspitze, **3,0 über der Kugelmitte** |
+
+**Motorritzel MA5** (17Z Modul 0,6, im Bausatz; eingebaut wird später 24/25Z, Pos. 13):
+
+| Maß | Wert |
+|---|---|
+| Außen Ø über die Zähne | 11,3 (rechnerisch 0,6 × 19 = 11,4) |
+| Zahnbreite | **5** |
+| Gesamtlänge mit Hals | 9 |
+| Hals Ø | 8 |
+| Bohrung | 3,12 (Welle 3,17) |
+
+**Nicht gemessen (Nutzerentscheidung 2026-12-28):** Karosserie und Klammern. Für den Karosseriehalter reichen vorerst die geschätzten Werte.
+
 ## Abgeleitete Werte und Folgen
 
 ### Antriebsstrang hinten (Fahrzeugkoordinaten)
@@ -136,6 +172,13 @@ Reihenfolge auf der Radachse (Anleitung): **Lager BB2 – Stift MA10 – B4 – 
 **Beide Widersprüche aus der Skelett- und Hinterachs-Dokumentation sind damit erklärt:** E2 ist 53,55 statt 41 lang, und die Becheröffnung liegt 19,4 mm weiter vorne. Das Kegelritzel liegt dann richtig neben dem Tellerrad, und zwischen den Lagern sitzen GB3 und GB5 wie beim Original.
 
 **Rutschkupplung (später):** Zwischen den E2-Lagern sind 40,5 − 21,8 = **18,7 mm** frei (heute im Modell 5). Für die geschätzten ca. 30 mm reicht das noch nicht.
+
+### Runde 4 (2026-12-28)
+
+- **Kugelkopf:** Kugelmitte 4,5 über der Auflage statt vorläufig 6 (`va_kugel_h`, `ha_kugel_h`). Die Gelenkpunkte von Sturzstangen und Spurstangen liegen damit 1,5 mm tiefer bzw. näher an der Auflage; Kinematik der Vorderachse in Fassung 2 neu rechnen.
+- **Pfanne (Ersatzmaß C3):** Ø 8 und 3,0 über der Kugelmitte statt vorläufig Ø 9 und 4,5 (`va_pfanne_d`, `va_pfanne_ueber`). Die vorläufigen Werte sind also konservativ. Die Pfannen von 54539 nach Lieferung nachmessen.
+- **Ritzel:** Das Bausatzritzel hat nur **5 mm Zähne** bei 9 mm Gesamtlänge; im Modell ist `ma_ritzel_l` = 8 angenommen, GB5 ist 6 mm breit. Ist das Ritzel 24/25Z gleich gebaut, überdeckt es GB5 **nicht** voll (Mittelantrieb, Messpunkt 1). Nach Lieferung messen und dann im Mittelantrieb klären (Lage des Ritzels auf der Welle bzw. Anforderung).
+- **Becher E2:** Innentiefe 10; die Kardanwelle E1 steckt ca. 5,4 tief (Abschnitt 4), Reserve 4,6. Nur für Phase 2 (4WD) relevant.
 
 ### Radachse, Knochen und Spur
 
@@ -210,8 +253,8 @@ Dafür muss Fusion mit dem MCP-Server laufen.
 
 ## Noch zu messen
 
-- Kugelköpfe, Pfannen, Spannschloss 54539 (Kugelhöhe, Pfannen, Wellenlängen, Verstellweg)
+- Spannschloss 54539 (Pfannen, Wellenlängen, Verstellweg); Kugelkopf MB8 und Ersatzmaß Pfanne siehe Abschnitt 8
 - Motor 3652SL, Ritzel 24/25Z, Servo, Servohorn, Kingpin-Schraube, Saver-Feder
-- Kugellager (Breiten), Gewindeeinsätze, Karosserie, Klammern, TPU-Härte, Regler, UBEC, XT60
-- Becher E2 Innentiefe (für die Einstecktiefe der Kardanwelle)
+- Kugellager (Breiten), Gewindeeinsätze, TPU-Härte, Regler, UBEC, XT60
+- Karosserie und Klammern: vorerst nicht nötig, geschätzte Werte reichen (Nutzerentscheidung 2026-12-28); bei Bedarf nachholen (Bezug: Mitten der Radausschnitte)
 - Beim ersten Zusammenbau: Abstand der Becherränder N2 ↔ N1 in Fahrlage und Längsspiel des Knochens (prüft die Schätzung `radachse_lage_schaetzung`)
