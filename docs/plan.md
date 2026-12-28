@@ -106,8 +106,9 @@ Reihenfolge nach Abhängigkeiten. Für jede Baugruppe wird vorher eine Anforderu
 4. **Vorderachse und Lenkung** *(umgesetzt, `docs/vorderachse.md`; Probemontage offen; Konstruktion mit vorläufigen Maßen, Messpunkte nach Lieferung; offene Punkte zur Abnahme siehe Entscheidungen 2026-11-08)*: Frontschott, Querlenker, C-Hubs, Achsschenkel, Lenkhebelsystem mit Ackermann, Servohalter, Servo-Saver
 5. **Elektronikhalter**: Fahrtenregler, Empfänger, Akkuhalterung, Kabelführung
 6. **Karosseriehalter und Rammschutz** *(umgesetzt, `docs/karosseriehalter-rammschutz.md`; Probemontage der Karosserie offen; Karosseriemaße vorläufig, Messpunkte nach Lieferung; Masse 173,0 g ≤ 175 g (Soll angehoben 2026-11-13); Kerbspannungen Träger vorne und hinten am Prototyp (Nutzerentscheidungen 2026-11-15))*: Träger und TPU-Puffer vorne und hinten, Karosseriepfosten mit Lochraster, Karosseriehülle (vorläufig)
-7. Drucken, Montage, erste Testfahrt, Schwachstellen dokumentieren
-8. **Bauanleitung v1** in `docs/`
+7. **Passungsproben** *(umgesetzt, `docs/passungsproben.md`; Druck in PETG und PC und Prüfung offen, Prüfung mit Einsätzen, Lagern, Stiften und Kingpins nach Lieferung)*: 14 Probeleisten mit je 5 Stufen für die vorläufigen Passungen (Gewindeeinsatz, M3-Durchgang, Lagersitze 5x11/8x12/5x8, Querlenkerstift fest und drehend, Kingpin-Bund, Gleitspiel Motorplatte, Blinddeckel) in der Druckausrichtung und mit der Wand der echten Teile. Die gefundenen Werte übernehmen die Folge-PRs der Baugruppen
+8. Drucken, Montage, erste Testfahrt, Schwachstellen dokumentieren
+9. **Bauanleitung v1** in `docs/`
 
 ### Phase 2: Allrad (4WD)
 - Vorderachsdifferential und Gehäuse, vordere Kardanwelle, Abtrieb vorne am Mittelantrieb
