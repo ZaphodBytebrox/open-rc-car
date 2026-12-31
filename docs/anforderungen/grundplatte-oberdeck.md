@@ -2,8 +2,8 @@
 
 - **Kürzel:** CHA
 - **Domäne:** Mechanik
-- **Status:** umgesetzt (Fassung 3: Abgleich mit Skelett v21, freigegeben und umgesetzt 2026-12-28, Design-Version 13, nach Review 1 Version 14 mit geänderten Parameterkommentaren; offen 🔧 Prototyp, ⏳ Phase 3)
-- **Stand:** 2026-12-28
+- **Status:** umgesetzt (Fassung 3: Abgleich mit Skelett v21, freigegeben und umgesetzt 2026-12-28, Design-Version 13, nach Review 1 Version 14 mit geänderten Parameterkommentaren; Version 15 (2026-12-31) Einsatzbohrung der Akkuanschläge 4,1 mm nach Passungsprobe ES; offen 🔧 Prototyp, ⏳ Phase 3)
+- **Stand:** 2026-12-31 (Einsatzbohrung der Akkuanschläge nach Passungsprobe ES, Design-Version 15)
 
 > **Fassung 2 (Plattformwechsel):** Die erste Fassung (umgesetzt am 2026-10-27/28 in PR #6, Commit `0a0ae17`) war auf das Skelett mit dem Layout des TLR 22X-4 aufgebaut. Seit dem 2026-10-28 ist der **Tamiya TT-02B** die Spenderplattform, und das Skelett ist darauf umgestellt (Fassung 2, Design-Version 10). Grundplatte und Oberdeck werden in PR #6 auf dem neuen Skelett **neu aufgebaut**. Die alte Fassung mit Nachweis steht in der Git-Historie (`git show 0a0ae17:docs/anforderungen/grundplatte-oberdeck.md`) und kann als Vorlage dienen (Prüfskripte, Schnittstellenblatt).
 
@@ -96,6 +96,10 @@ Fassung 3:
 - 2026-12-28 (Review 1 Fassung 3): **Vorderer Bügelpfosten nutzt das Lochbild des vorderen Akkuanschlags** (74 / 5,6; 14,6) und ersetzt den Anschlag später wie bisher (kein eigenes Lochbild, kein Neudruck der vorderen Plattenhälfte). Vorgabe an „Elektronikhalter“: Der Pfosten bleibt oberhalb Z 50,9 bei Y ≥ 6,75 (≥ 1 mm zur Kardanwelle). Ersetzt den Satz „der vordere Bügelpfosten bekommt ein eigenes Lochbild“ in der Entscheidung zum Akkuanschlag.
 - 2026-12-28: **Servohalter rechte Lochreihe** `gp_sh_y_aussen` = max(`servo_y` − `servo_b`/2 − 5 mm; UBEC-Kante + Randabstand) ≈ −32,7 (5,0 mm zum UBEC, 4,8 mm zum Servo); Abweichung vom Muster in MECH-CHA-025 erlaubt.
 
+Passungsproben:
+- 2026-12-31: **Einsatzbohrung der Akkuanschläge 4,1 mm** (`akku_einsatz_d`) nach der Probe ES mit ruthex RX-M3x5.7 in PETG (3,8 und 3,9 gehen nicht, 4,0 setzt bündig, gewählt 4,1). Die Mittelstütze bekommt einen eigenen Parameter (`gp_ms_einsatz_d`, vorläufig 4,0), weil ihre Löcher waagerecht gedruckt werden (Probe EW). Die Lochreihe Rammschutz/Karosseriehalter bleibt bei X ±169,35 (`gp_ende_einsatz_d` fest 4,0), weil die Plattenhälften schon gedruckt sind. Freigabe mit Speichern als neue Version und Export.
+- 2026-12-31: **M3-Durchgang bleibt 3,2 mm** (`gp_bohrung`), obwohl bei der Probe MS schon 3,1 passt: Durchgangslöcher mit Senkung, gleiches Lochbild wie die Aluvariante, Platten mit 3,2 gedruckt.
+
 ## Annahmen (abgeleitet, noch nicht bestätigt)
 - Fassung 3: Gedruckt ist von der Grundplatte noch nichts (die Passungsproben kommen zuerst). Ändert sich nur die vordere Plattenhälfte, bleibt die hintere bytegleich.
 - Fassung 3: Die Lenkhebel-Lagerböcke bleiben an ihrer Stelle; die längere Servo-Anlenkung löst „Vorderachse Fassung 2“.
@@ -110,7 +114,7 @@ Fassung 3:
 - Unter dem Akku (Stoß X −15…15, Y 12…58) steht nichts über; dort klemmen die Schrauben der Akkuanschläge links den Stoß wie in Fassung 1.
 - Dämpferbrücken sitzen auf den Getriebegehäusen und brauchen kein Lochbild in der Grundplatte.
 - Zahnspiel-Einstellung (16Z–25Z) liegt im Motorhalter; das Lochbild Motorhalter ↔ Grundplatte ist fest.
-- Gewindeeinsätze MP-JET M3 kurz (Stückliste Pos. 30), Bohrung vorläufig Ø 4,0 × 6 mm, bei Lieferung messen.
+- Gewindeeinsätze M3 (Stückliste Pos. 30, ruthex RX-M3x5.7): Bohrung der Akkuanschläge Ø 4,1 × 6 mm nach Passungsprobe ES (2026-12-31); Mittelstütze vorläufig Ø 4,0 bis zur Probe EW; Tiefe 6 mm bis zur Probe ET vorläufig.
 - Grundplatte flach, ohne Kick-up; Unterfahrschutz kommt mit „Karosseriehalter und Rammschutz“.
 - Steifigkeitssimulation ist nur Abschätzung; verbindlich ist die Messung am Prototyp.
 
@@ -127,6 +131,9 @@ Fassung 3:
 - keine, die die Umsetzung blockieren
 
 ## Nachweis
+### Einsatzbohrung nach Passungsprobe ES (2026-12-31)
+Design-Version 15, nur Parameter: `akku_einsatz_d` 4,1 mm, neu `gp_ms_einsatz_d` 4,0 und `gp_ende_einsatz_d` 4,0 (Einzelheiten in `docs/grundplatte-oberdeck.md`, Abschnitt „Einsatzbohrung nach Passungsprobe ES“). Geprüft per Skript: 10 Einsatzbohrungen der Akkuanschläge Ø 4,100 × 6,00 mm, Wand min. 1,950 mm (MECH-CHA-013, Soll ≥ 1,2 ✅); Mittelstütze, beide Plattenhälften, Aluvariante und Oberdeck mit unverändertem Volumen, 107 Bohrungen Ø 3,2, `gp_ende_loch_x` 169,35 mm (MECH-CHA-007 ✅ unverändert); Zeitleiste 85 Elemente ohne Fehler. Neue STL: die vier Akkuanschläge (0 offene Kanten). Alle übrigen Nachweise der Fassung 3 gelten unverändert.
+
 ### Fassung 3 (2026-12-28)
 Umgesetzt am 2026-12-28 im Fusion-Design „open-rc-car-grundplatte“, gespeichert als **Version 13**, abgeleitet von „open-rc-car-skelett“ **v21**. Alle Exporte aus Version 13 (f3d, beide STEP, STL Grundplatte vorne und Akkuanschlag vorne; die übrigen 6 STL bytegleich aus Version 12). **Review 1 (2026-12-28):** Version 14 ändert nur die Kommentare von 4 Parametern (`raster_nx`, `akku_anschlag_vorne_x`, `akku_anschlag_vorne_y`, `akku_pfosten_dx`), f3d aus Version 14 neu exportiert; Geometrie nachweislich gleich Version 13 (alle 9 Körper: Volumen, Flächen-/Kantenzahl, Hüllquader identisch; 99 Parameterwerte gleich; Zeitleiste 85 Elemente ohne Fehler; STL-Testexport aller 8 Druckteile aus Version 14 = Repository-Dateien, 7 bytegleich ohne Kopfzeile, Oberdeck gleiche 1 204 Dreiecke, gleiche Eckpunkte und Volumen, nur andere Diagonalen). STEP und STL deshalb nicht neu exportiert; alle Messwerte von Version 13 gelten. Einzelheiten, Tabellen und Bilder: `docs/grundplatte-oberdeck.md`, Abschnitt „Fassung 3: Abgleich mit Skelett v21“.
 
@@ -201,4 +208,4 @@ Umgesetzt am 2026-10-31 im Fusion-Design „open-rc-car-grundplatte“, Review 1
 - Oberdeck 20 mm breit (Fassung 1: 30 mm), weil der Akku-Entnahmeweg links ab Y 12 beginnt; Steifigkeit am Prototyp messen (MECH-CHA-016).
 - Elektronik-Raster mit 3 statt 4 Reihen (Motor, Servohalter); je Gerät trotzdem ≥ 15 Löcher. Adapterplatten können nur die Reihen Y −69…−49 nutzen (Vorgabe an „Elektronikhalter“).
 - Masse 251,6 g (v12) nur mit den Erleichterungstaschen (KANN) unter dem Soll ≤ 255 g, ohne Taschen ca. 258 g; die Taschen bleiben nötig.
-- Gewindeeinsätze MP-JET M3 kurz: Bohrung Ø 4,0 × 6 mm vorläufig, bei Lieferung messen. Die 6 Einsatzbohrungen der Mittelstütze werden waagerecht gedruckt und überbrückt (keine Tropfenform); Prüfpunkt in der Probemontage.
+- Gewindeeinsätze: ruthex RX-M3x5.7 (seit 2026-12-31), Bohrung der Akkuanschläge Ø 4,1 × 6 mm nach Probe ES, Mittelstütze vorläufig 4,0 bis Probe EW (Fassung 2: MP-JET M3 kurz, Ø 4,0 × 6 vorläufig). Die 6 Einsatzbohrungen der Mittelstütze werden waagerecht gedruckt und überbrückt (keine Tropfenform); Prüfpunkt in der Probemontage.

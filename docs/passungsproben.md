@@ -3,7 +3,7 @@
 - **Anforderungen:** `docs/anforderungen/passungsproben.md` (Kürzel PAS)
 - **Fusion:** Projekt „open-rc-car“, Design „open-rc-car-passungsproben“ (neu, nicht vom Skelett abgeleitet). **Hinweis:** Der Fusion-MCP-Server darf ein neues Design nicht zum ersten Mal in der Cloud speichern („must be saved by the user first“). Das Design ist in Fusion offen, aber noch nicht in der Cloud. Der Nutzer speichert es einmal von Hand unter diesem Namen im Projekt „open-rc-car“. Bis dahin ist `cad/fusion/passungsproben.f3d` der vollständige Stand (mit Zeitleiste und Parametern).
 - **Exporte:** `cad/fusion/passungsproben.f3d`, `cad/step/passungsproben.step` (1 Komponente `passungsproben` mit 20 Körpern: je Druckteil ein Körper, die Blinddeckel als 5 Körper; siehe „Aufbau in Fusion“), 16 STL in `print/stl/passungsprobe-*.stl`
-- **Stand:** 2026-12-13
+- **Stand:** 2026-12-31 (erste Ergebnisse: MS und ES in PETG)
 
 Kleine Probeleisten legen die vorläufigen Passungen der Druckteile für den Drucker des Nutzers fest, in PETG (Testteile) und Prusament PC (fertige Teile). Jede Leiste hat 5 Stufen um den vorläufigen Wert, eingravierte Werte und ein Kennzeichen der Passung. Die Proben sind keine Fahrzeugteile. Die gefundenen Werte werden **nicht hier**, sondern in den Folge-PRs der Baugruppen übernommen.
 
@@ -60,7 +60,7 @@ Abgleich mit den Druckhinweisen der Baugruppen (`docs/hinterachse.md`, `docs/vor
 
 | Passung | Lage im echten Teil | Probe | Wand im echten Teil → Probe |
 |---|---|---|---|
-| Gewindeeinsatz | **beide:** **senkrecht** in Grundplatten-Teilen (Akkuanschläge, Mittelstütze) und in der Lenkung (Lagerböcke, Umlenkhebel, Servohalter, Servo-Saver-Nabe; jeweils Fuß- bzw. Plattenseite auf dem Bett); **waagerecht** in den Getriebehälften (Teilungsfläche auf dem Bett, alle Einsätze liegen quer), im Lagerbock E2 (Schraubenachsen quer), in den Querlenkerböcken (Seitenfläche X auf dem Bett, die Einsätze für die Schrauben von unten liegen quer; `docs/hinterachse.md` und `docs/vorderachse.md`, Druckhinweise), in der Dämpferlasche der Querlenker (Querlenker flach, Bolzenachse quer), in den Achsschenkeln (Nabe senkrecht, Kingpin- und Spurhebel-Einsätze etwa waagerecht), im Frontschott (Brücke), in den Karosserie-Trägern (Balken auf dem Bett) und Pfosten (liegend) | ES + ET senkrecht, EW waagerecht | dünnste Wand 1,2 (`ha_lb_einsatz_wand`, Servohalter-Füße, Erhöhung Servo-Kugel) → 1,2 |
+| Gewindeeinsatz | **beide:** **senkrecht** in den Akkuanschlägen und in der Lenkung (Lagerböcke, Umlenkhebel, Servohalter, Servo-Saver-Nabe; jeweils Fuß- bzw. Plattenseite auf dem Bett); **waagerecht** in der Mittelstütze (liegt beim Druck auf der Seite; bis 2026-12-31 hier fälschlich unter senkrecht), in den Getriebehälften (Teilungsfläche auf dem Bett, alle Einsätze liegen quer), im Lagerbock E2 (Schraubenachsen quer), in den Querlenkerböcken (Seitenfläche X auf dem Bett, die Einsätze für die Schrauben von unten liegen quer; `docs/hinterachse.md` und `docs/vorderachse.md`, Druckhinweise), in der Dämpferlasche der Querlenker (Querlenker flach, Bolzenachse quer), in den Achsschenkeln (Nabe senkrecht, Kingpin- und Spurhebel-Einsätze etwa waagerecht), im Frontschott (Brücke), in den Karosserie-Trägern (Balken auf dem Bett) und Pfosten (liegend) | ES + ET senkrecht, EW waagerecht | dünnste Wand 1,2 (`ha_lb_einsatz_wand`, Servohalter-Füße, Erhöhung Servo-Kugel) → 1,2 |
 | M3-Durchgang | **beide:** senkrecht in der Grundplatte; waagerecht in den Schraubenaugen des Lagerbocks E2, den Querlenker-Bolzen (Querlenker flach) und im Pfostenflansch | MS, MW | Schraubenauge Lagerbock 1,2 → 1,2 |
 | Lagersitz 5x11 | **beide:** senkrecht in Radträger und Achsschenkel (Stirnfläche der Nabe auf dem Bett); waagerecht im Lagerbock E2 (Unterseite auf dem Bett) und im Getriebegehäuse (E2 hinten) | L11S, L11W | senkrecht 2,5 (`ha_rt_lager_wand`, Achsschenkel-Nabe Ø 16,1) → 2,5; waagerecht 2,0 (`ha_lager_wand`, Lagerring Lagerbock) → 2,0 |
 | Lagersitz 8x12 | nur senkrecht (Diff-Lager in den Getriebehälften, Teilungsfläche auf dem Bett) | L12 | radial ≥ 9 → 9,0, auch zwischen zwei Sitzen (Nutzerentscheidung 2026-12-13) |
@@ -131,16 +131,16 @@ Slicer und Einstellungen (je Material eintragen):
 | Drucker / Slicer | | |
 | Schicht / Düse / Perimeter / Füllung | 0,2 / 0,4 / | 0,2 / 0,4 / |
 | Druckzeit laut Slicer (alle Proben) | | |
-| Datum | | |
+| Datum | MS, ES: 2026-12-31 | |
 
 Ergebnis je Stufe (Messwert in mm, Bewertung: − zu stramm, ✓ passt, + zu lose):
 
 | Leiste | Stufe 1 | Stufe 2 | Stufe 3 | Stufe 4 | Stufe 5 | gewählt PETG | gewählt PC | → Parameter (Folge-PR) |
 |---|---|---|---|---|---|---|---|---|
-| ES Ø | 3,8: | 3,9: | 4,0: | 4,1: | 4,2: | | | `akku_einsatz_d` (Akkuanschläge, Mittelstütze), `va_einsatz_d` für Lenkung (Lagerböcke, Umlenkhebel, Servohalter, Servo-Saver-Nabe) |
-| EW Ø | 3,8: | 3,9: | 4,0: | 4,1: | 4,2: | | | `ha_einsatz_d` (Getriebehälften, Lagerbock E2, Querlenkerböcke, Querlenker), `va_einsatz_d` für Vorderachse (Frontschott, Querlenkerböcke, Querlenker, Achsschenkel), `kr_einsatz_d` (Träger, Pfosten) |
+| ES Ø | 3,8: − | 3,9: − | 4,0: ✓ | 4,1: ✓ | 4,2: | **4,1** | | `akku_einsatz_d` (Akkuanschläge; übernommen 2026-12-31, Grundplatte Version 15), `va_einsatz_d` für Lenkung (Lagerböcke, Umlenkhebel, Servohalter, Servo-Saver-Nabe) |
+| EW Ø | 3,8: | 3,9: | 4,0: | 4,1: | 4,2: | | | `gp_ms_einsatz_d` (Mittelstütze), `ha_einsatz_d` (Getriebehälften, Lagerbock E2, Querlenkerböcke, Querlenker), `va_einsatz_d` für Vorderachse (Frontschott, Querlenkerböcke, Querlenker, Achsschenkel), `kr_einsatz_d` (Träger, Pfosten) |
 | ET Tiefe | 5,6: | 5,8: | 6,0: | 6,2: | 6,4: | | | `*_einsatz_t` |
-| MS Ø | 3,0: | 3,1: | 3,2: | 3,3: | 3,4: | | | `gp_/ha_/va_bohrung`, `kr_bohrung` |
+| MS Ø | 3,0: | 3,1: ✓ | 3,2: | 3,3: | 3,4: | 3,1 (Grundplatte bleibt 3,2, Entscheidung 2026-12-31) | | `gp_/ha_/va_bohrung`, `kr_bohrung` |
 | MW Ø | 3,0: | 3,1: | 3,2: | 3,3: | 3,4: | | | wie MS (waagerechte Bohrungen) |
 | L11S Ø | 10,9: | 11,0: | 11,1: | 11,2: | 11,3: | | | `ha_lager_spiel`, `va_lager_spiel` (Radträger, Achsschenkel) |
 | L11W Ø | 10,9: | 11,0: | 11,1: | 11,2: | 11,3: | | | `ha_lager_spiel` (Lagerbock E2), `ha_e2h_spiel` |
@@ -154,7 +154,12 @@ Ergebnis je Stufe (Messwert in mm, Bewertung: − zu stramm, ✓ passt, + zu los
 
 Ein Parameter wird teils aus mehreren Leisten gespeist (z. B. `ha_lager_spiel` aus L11W und L12, `va_lager_spiel` aus L11S und L8, `va_einsatz_d` aus ES und EW). Weichen die Lagen ab, im Folge-PR getrennte Parameter je Lage bzw. Sitz anlegen.
 
-Gemessene Zukaufteile (nach Lieferung): Gewindeeinsatz Außen-Ø / Länge: … ; Lager 5x11 / 8x12 / 5x8 Außen-Ø: … ; Stift Ø: … ; Kingpin-Bund Ø: …
+Bemerkungen zu den Ergebnissen:
+- **MS (PETG):** Die Schraube geht in Stufe 3,1 ohne Drehen durch; Stufe 3,0 ist nicht geprüft. Ob der Drucker Löcher größer oder kleiner macht, lässt sich daraus nicht ableiten (die Schraube ist real etwa 2,9 mm; ES spricht eher für maßhaltige oder leicht kleinere Löcher). Erst mit Messwerten der Bohrungen (Bohrerschäfte) auf andere Passungen übertragen. Die Grundplatte bleibt bei 3,2 (Durchgangsloch mit Senkung, Lochbild wie die Aluvariante, schon gedruckt).
+- **ES (PETG, Einsatz ruthex RX-M3x5.7):** 3,8 und 3,9 gehen nicht hinein. 4,0 setzt gerade und bündig ein, kaum Wulst. 4,1 setzt ebenfalls ein (Foto), Halt beim Anziehen noch ungeprüft; 4,2 nicht bewertet. Gewählt hat der Nutzer **4,1** (weniger Druck auf die 1,2-mm-Wand); die Schraubenprobe (Anziehen ohne Mitdrehen) ist bei 4,1 noch zu bestätigen.
+- **ET vor dem Druck anpassen:** Die Leiste prüft Tiefe 5,6…6,4 bei Ø 4,0; der ruthex-Einsatz ist 5,7 mm lang (bei 6,0 bleiben nur 0,3 mm unter dem Einsatz). Vor dem Druck `pas_et_tstart` erhöhen und den Ø auf 4,1 setzen (eigener Folge-PR der Passungsproben). Die Wand der Lenkungsteile mit genau 1,2 mm (Servohalter, Lagerböcke, Saver-Nabe) wird mit 4,1 dünner (1,15 mm): im Folge-PR der Vorderachse die Teile anpassen.
+
+Gemessene Zukaufteile (nach Lieferung): Gewindeeinsatz (ruthex RX-M3x5.7) Außen-Ø / Länge: … ; Lager 5x11 / 8x12 / 5x8 Außen-Ø: … ; Stift Ø: … ; Kingpin-Bund Ø: …
 
 ## Aufbau in Fusion (MECH-PAS-008)
 

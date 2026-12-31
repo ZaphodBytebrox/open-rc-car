@@ -1,9 +1,9 @@
 # Grundplatte und Oberdeck
 
 - **Anforderungen:** `docs/anforderungen/grundplatte-oberdeck.md` (Kürzel CHA, Fassung 3)
-- **Fusion:** Projekt „open-rc-car“, Design „open-rc-car-grundplatte“, **Version 14** (Review 1: nur Kommentare von 4 Parametern, Geometrie = Version 13), abgeleitet von „open-rc-car-skelett“ **v21** (Fassung 3, Abgleich mit den Messwerten des Bausatzes, siehe [Fassung 3](#fassung-3-abgleich-mit-skelett-v21)). Ältere Stände: Version 13 Fassung 3 vor Review 1, Version 8 Zwischenstand des Neuaufbaus, Version 9 vor Review 1, Version 10 nach Review 1, Version 11 mit Fügespiel, Version 12 mit Überstand 20 mm (Änderung 2026-11-13, abgeleitet von Skelett v12).
-- **Exporte (aus Version 13, f3d aus Version 14):** `cad/fusion/chassis-grundplatte-oberdeck.f3d`, `cad/step/chassis-grundplatte-oberdeck.step` (8 Druckkörper), `cad/step/chassis-grundplatte-alu.step` (1 Körper), STL `print/stl/chassis-grundplatte-vorne.stl` und `chassis-akkuanschlag-vorne.stl` neu; die übrigen 6 STL sind geometrisch unverändert und bleiben aus Version 12 (bytegleich, siehe [Fassung 3](#fassung-3-abgleich-mit-skelett-v21)).
-- **Stand:** 2026-12-28
+- **Fusion:** Projekt „open-rc-car“, Design „open-rc-car-grundplatte“, **Version 15** (Einsatzbohrung der Akkuanschläge 4,1 mm nach der Passungsprobe ES, siehe [Einsatzbohrung nach Passungsprobe](#einsatzbohrung-nach-passungsprobe-es-version-15)), abgeleitet von „open-rc-car-skelett“ **v21** (Fassung 3, Abgleich mit den Messwerten des Bausatzes, siehe [Fassung 3](#fassung-3-abgleich-mit-skelett-v21)). Ältere Stände: Version 14 Fassung 3 nach Review 1, Version 13 Fassung 3 vor Review 1, Version 8 Zwischenstand des Neuaufbaus, Version 9 vor Review 1, Version 10 nach Review 1, Version 11 mit Fügespiel, Version 12 mit Überstand 20 mm (Änderung 2026-11-13, abgeleitet von Skelett v12).
+- **Exporte (aus Version 15):** `cad/fusion/chassis-grundplatte-oberdeck.f3d`, `cad/step/chassis-grundplatte-oberdeck.step` (8 Druckkörper), STL der vier Akkuanschläge `print/stl/chassis-akkuanschlag-*.stl` neu. Unverändert: `cad/step/chassis-grundplatte-alu.step` (1 Körper, aus Version 13), STL Grundplatte vorne (Version 13), Grundplatte hinten, Oberdeck und Mittelstütze (Version 12); ihre Geometrie hat sich nicht geändert.
+- **Stand:** 2026-12-31
 
 Die Grundplatte trägt alle Baugruppen und legt deren **Lochbilder** fest (Schnittstellenblatt unten). Für den Druck ist sie zweiteilig mit Stoß in der Fahrzeugmitte, für die spätere Alufräsung einteilig. Das Oberdeck läuft mittig längs über der Kardanwelle und liegt auf beiden Achsgetrieben und auf einer neuen **Mittelstütze** auf. Vier Anschläge legen den Akku fest. Vorne und hinten ist die Platte über die Getriebe hinaus verlängert (Rammschutz, Karosseriehalter). Neben den Getrieben sind die Fußflächen der **Querlenkerböcke** reserviert, neben dem Servo die der **Lagerböcke des Lenkhebelsystems**.
 
@@ -26,6 +26,25 @@ Die Grundplatte trägt alle Baugruppen und legt deren **Lochbilder** fest (Schni
 ![Fassung 3: Bereich vorne mit Skelett v21](images/grundplatte-fassung3-vorne.png)
 
 *Fassung 3, von oben, Ausschnitt X ≈ −95…175 (vorne ist rechts, links ist oben; ohne Oberdeck). Servo (dunkelblau, rechts neben der Kardanwelle) mit dem neuen Servohalter-Lochbild: 2 Löcher hinter dem Servo, 2 rechts daneben zwischen Servo und UBEC. Der vordere Akkuanschlag (grün) steht rechts neben dem XT60 (rot, vor dem Akku).*
+
+## Einsatzbohrung nach Passungsprobe ES (Version 15)
+
+Nutzerentscheidung 2026-12-31: Die Probe ES (`docs/passungsproben.md`) mit dem Einsatz ruthex RX-M3x5.7 in PETG ergab: Ø 3,8 und 3,9 gehen nicht, 4,0 setzt bündig und gerade, gewählt wird **4,1 mm** (weniger Wulst und Druck auf die dünne Wand).
+
+| Parameter | vorher | jetzt | betrifft |
+|---|---|---|---|
+| `akku_einsatz_d` | 4 mm | **4.1 mm** | Bohrung der 10 Einsätze in den vier Akkuanschlägen (senkrecht gedruckt, Probe ES) |
+| `gp_ms_einsatz_d` (neu) | (`akku_einsatz_d`) | **4 mm**, vorläufig | 6 Einsätze der Mittelstütze. Sie liegt beim Druck auf der Seite, ihre Löcher liegen also waagerecht: Wert kommt aus der Probe **EW**, bis dahin 4,0 mm |
+| `gp_ende_einsatz_d` (neu) | (`akku_einsatz_d`) | **4 mm**, fest | Einsatz im Rammschutz-Träger für den Mindestabstand der Lochreihe zur Dämpferbrücke (`gp_ende_db_abstand`). Fest, damit die Lochreihe bei X ±169,35 bleibt: mit 4,1 wäre sie um 0,025 mm gewandert, und die schon gedruckten Plattenhälften hätten nicht mehr dem Modell entsprochen. Der Träger selbst bekommt seinen Wert (`kr_einsatz_d`) im Folge-PR aus der Probe EW; dort `kr_gp_ende_db_abstand` an einen festen Wert 4 mm koppeln, sonst wandert die Kopie der Lochreihe im Karosseriehalter mit (Review 1) |
+
+**Gemessen in Version 15** (Prüfskript über die Zylinderflächen):
+- Akkuanschläge: alle 10 Einsatzbohrungen Ø 4,100 × 6,00 mm, Wand um den Einsatz min. **1,950 mm** (vorher 2,0; Soll ≥ 1,2). Volumen links/rechts je 4 479,63 mm³, vorne 1 160,37 mm³, hinten 1 397,48 mm³.
+- Mittelstütze: 6 Einsatzbohrungen weiter Ø 4,000, Volumen 13 888,28 mm³ wie bisher.
+- Grundplatte hinten 78 252,06 mm³, vorne 77 889,545 mm³, Alu 156 256,804 mm³, 107 Bohrungen Ø 3,2: **unverändert**. `gp_ende_loch_x` = 169,35 mm, `gp_ende_db_abstand` = 4,20 mm, Reserve 2,65 mm wie bisher.
+- Zeitleiste: 85 Elemente, ohne Fehler und Warnungen.
+- STL der Anschläge: 0 offene Kanten, STL-Volumen gleich dem Modell (vorne 1 160,3, hinten 1 397,4, links/rechts je 4 479,3 mm³).
+
+Ergebnis der Probe MS (M3-Durchgang senkrecht, PETG): Stufe 3,1 passt. `gp_bohrung` bleibt trotzdem **3,2 mm** (Nutzerentscheidung 2026-12-31): Die Senkung zentriert die Schraube, das zusätzliche Spiel schadet bei Durchgangslöchern nicht, und Druck- und Aluvariante behalten dasselbe Lochbild. Die Plattenhälften sind mit 3,2 schon gedruckt.
 
 ## Fassung 3: Abgleich mit Skelett v21
 
@@ -197,7 +216,7 @@ Die Umsetzung „Karosseriehalter und Rammschutz“ hat gemessen, dass die Locha
 | spätestens (Plattenende − 5 mm) | ±172,00 | `gp_ende_x − gp_rand` |
 | Plattenende | ±177,00 | `gp_ende_x` |
 
-- **Wahl der Lage:** genau in der Mitte des erlaubten Bereichs. Beide Grenzen haben dann dieselbe Reserve von **2,65 mm** (`gp_ende_loch_reserve`). Damit bleibt die Lochreihe gültig, wenn der Gewindeeinsatz nach dem Messen dicker ausfällt (`akku_einsatz_d` geht direkt in `gp_ende_db_abstand` ein) oder eine Dämpferbrücke dicker wird. Ein Träger um den Einsatz (Ø 4 + 2 × 1,2 = 6,4 mm) reicht von X ±166,15 bis ±172,55: 3,65 mm Luft zur Brücke, 4,45 mm bis zum Plattenende. Verworfen wurde, die Lochreihe so weit wie möglich nach außen zu legen (X ±172, Randabstand genau 5 mm). Das gäbe mehr Platz zur Brücke, aber keine Reserve am Rand. Ebenfalls verworfen: die Mitte zwischen Brücke + 1 mm und Plattenende (X ±170,25), weil sie nur 1,75 mm Reserve zum Randabstand lässt.
+- **Wahl der Lage:** genau in der Mitte des erlaubten Bereichs. Beide Grenzen haben dann dieselbe Reserve von **2,65 mm** (`gp_ende_loch_reserve`). Damit bleibt die Lochreihe gültig, wenn der Gewindeeinsatz nach dem Messen dicker ausfällt (seit Version 15 über den festen Wert `gp_ende_einsatz_d`, nicht mehr über `akku_einsatz_d`) oder eine Dämpferbrücke dicker wird. Ein Träger um den Einsatz (Ø 4 + 2 × 1,2 = 6,4 mm) reicht von X ±166,15 bis ±172,55: 3,65 mm Luft zur Brücke, 4,45 mm bis zum Plattenende. Verworfen wurde, die Lochreihe so weit wie möglich nach außen zu legen (X ±172, Randabstand genau 5 mm). Das gäbe mehr Platz zur Brücke, aber keine Reserve am Rand. Ebenfalls verworfen: die Mitte zwischen Brücke + 1 mm und Plattenende (X ±170,25), weil sie nur 1,75 mm Reserve zum Randabstand lässt.
 - **Gemessen in Fusion** (Version 12; Lochachse als Linie Z 25…120 gegen den Brückenkörper, in den Designs „open-rc-car-vorderachse“ v8 und „open-rc-car-hinterachse“ v14, ohne Speichern): alle 8 Lochachsen **6,85 mm** von der Brücke (Soll ≥ 4,2). Randabstand Lochmitte ↔ Plattenende **7,65 mm** (Soll ≥ 5), Lochabstand ±8 ↔ ±22 14 mm.
 - **Folgt dem Skelett:** `gp_db_x` hängt wie beide Brücken an `achse_x`, `gp_ende_x` an `platte_x_vorne`. Bei einer Radstandänderung wandern Brücke, Plattenende und Lochreihe gemeinsam.
 
@@ -261,7 +280,7 @@ Befestigungspunkt ist das **Lochbild Motorhalter** (3 × M3): Die Zahnradabdecku
 
 ## Akkuschacht (MECH-CHA-010)
 
-- Vier verschraubte Anschläge (Druckteile), 8 mm breit, 10 mm hoch (Z 29…39), Gewindeeinsätze M3 kurz (Bohrung Ø 4,0 × 6 mm, vorläufig), M3-Senkkopf × 8 von unten.
+- Vier verschraubte Anschläge (Druckteile), 8 mm breit, 10 mm hoch (Z 29…39), Gewindeeinsätze M3 (ruthex RX-M3x5.7, Bohrung Ø 4,1 × 6 mm nach Passungsprobe ES), M3-Senkkopf × 8 von unten.
   - links (außen): X −30…30, Y 59…67, 3 Einsätze, das mittlere Loch klemmt den Stoß
   - rechts (innen): X −30…30, Y 3…11, 3 Einsätze, unter der Kardanwelle (Z 39 < 46,6, Abstand 11,12 mm), das mittlere Loch klemmt den Stoß
   - vorne (**Fassung 3**): X 70…78, Y 1,6…18,6 (8 × 17 × 10 mm, `akku_anschlag_vorne_l`), **rechts neben dem XT60** (1,00 mm Luft), Lochbild (74 / 5,6; 14,6), liegt an 6,6 mm der Akku-Stirnseite (Y 12…18,6) an; seitlich führen die Anschläge links und rechts. Abstand zum Vorderachsgetriebe 2,40 mm, zum Servo 9,35 mm, unter der Kardanwelle (ab Z 50,9) frei. Wand um die Einsätze 2,0 mm. Bis Fassung 2 lag er links neben dem XT60 (Y 48,5…68,5); mit Skelett v21 (XT60 Y 19,6…53,6) hätte er sich dort mit dem XT60 überschnitten (362,5 mm³, Nutzerentscheidung 2026-12-28). Der vordere Bügelpfosten nutzt dieses Lochbild und ersetzt den Anschlag später (Nutzerentscheidung 2026-12-28 nach Review 1, Vorgabe an „Elektronikhalter“).
@@ -300,7 +319,7 @@ Befestigungspunkt ist das **Lochbild Motorhalter** (3 × M3): Die Zahnradabdecku
 - Bohrungen Ø 3,2 mm, das sind +0,2 mm auf M3.
 - Fügespiel am Stoß: 0,2 mm je Stufe (`stoss_spiel`), nur in X. Elefantenfuß an der Bettseite trotzdem klein halten (erste Lage nicht zu stark gequetscht), sonst die Unterkante der Zungen leicht entgraten. Bei einem anderen Drucker oder Material lässt sich das Spiel über `stoss_spiel` anpassen; jedes 0,1 mm mehr verringert den Randabstand an den Stufen um 0,1 mm (Grenze 4,8 mm laut MECH-CHA-008, also ohne Rückfrage nicht über 0,2 mm).
 - Material: PETG für die Probemontage, Prusament PC für das fertige Modell. Die Geometrie gilt für beide.
-- Gewindeeinsätze MP-JET M3 kurz (Pos. 30): Maße nicht belegt, Bohrung Ø 4,0 × 6 mm ist ein Vergleichswert. **Bei Lieferung messen** und `akku_einsatz_d`, `akku_einsatz_t` anpassen (gilt auch für die Mittelstütze).
+- Gewindeeinsätze M3 (Pos. 30, ruthex RX-M3x5.7): Bohrung der Akkuanschläge **Ø 4,1 × 6 mm** nach der Passungsprobe ES (PETG, 2026-12-31). Mittelstütze vorläufig Ø 4,0 (`gp_ms_einsatz_d`), Wert aus der Probe EW. Außendurchmesser und Länge des Einsatzes noch nachmessen; die Tiefe 6 mm prüft die Probe ET.
 
 ## Interferenz und Abstände
 
@@ -402,13 +421,14 @@ Vier durchgehende Taschen an den Achsen zwischen den Querlenkerböcken jeder Sei
   | Hinterachse `ha_od_luft`, `ha_od_z`, `ha_od_dx`, `ha_od_y` | 1 / 84,2 / 18 / 5 mm | `od_luft`, `od_z`, `od_getriebe_dx`, `od_loch_y` = 1 / 84,2 / 18 / 5 mm | gleich |
   | Mittelantrieb `ma_gp_mh_x`, `ma_gp_mh_dy` | −71 / 12 mm | `gp_mh_x`, `gp_mh_dy` = −71 / 12 mm (über `gp_mh_dx` 17,1 gehalten) | gleich |
   | Karosseriehalter/Rammschutz: Lochreihe | ∓169,35 / ±8, ±22 | unverändert | gleich |
+  | Karosseriehalter `kr_gp_ende_db_abstand` (seit Version 15) | `kr_einsatz_d / 2 + kr_wand_min + 1 mm` | `gp_ende_db_abstand` über `gp_ende_einsatz_d` fest 4 mm | **läuft auseinander, sobald `kr_einsatz_d` ≠ 4 wird** (Probe EW): im Folge-PR an einen festen Wert 4 mm koppeln wie `gp_ende_einsatz_d`, nicht an `kr_einsatz_d` |
   | Vorderachse (Design v9, vor „Vorderachse Fassung 2“): Servohalter-Lochbild | alte Lage | neue Lage, siehe oben | **nachziehen in „Vorderachse Fassung 2“** |
   | Vorderachse `va_lk_x_rechts` (Review 1) | Ausdruck `achse_x − daempfer_dx − daempfer_d/2 − 2 mm − lk_l/2`: mit Skelett v12 92,75, mit v21 **94,0 mm** | `lk_x_rechts` fest 92,75 mm | **läuft beim Umstellen auf v21 auseinander** (1,25 mm): in „Vorderachse Fassung 2“ fest 92,75 setzen |
   | Vorderachse `va_sh_y_aussen` (Review 1) | Ausdruck `servo_y − servo_b/2 − 5 mm`: mit v21 **−32,87 mm** | `gp_sh_y_aussen` = max(…; UBEC + `gp_rand`) = −32,7 mm | **läuft auseinander** (0,25 mm > Bohrungsspiel 0,2): denselben max-Ausdruck übernehmen |
   | Vorderachse `va_fs_y` (Review 1) | 22,36 → ≈ 20,38 mm mit v21 | kein Loch in der Grundplatte | nur Hinweis |
 
   Die Kommentare der Kopien nennen noch „Grundplatte v11/v12“, auch in den aktuellen Ständen Hinterachse v17 und Mittelantrieb v21 („Grundplatte v12“); die Werte gelten unverändert für Version 13/14. Beim nächsten Bearbeiten dieser Baugruppen nachziehen.
-- **Messpunkte bei Lieferung:** Gewindeeinsätze MP-JET M3 kurz (Bohrung, Länge) für Anschläge und Mittelstütze.
+- **Messpunkte:** Gewindeeinsatz ruthex RX-M3x5.7 (Außen-Ø, Länge); Bohrung der Akkuanschläge 4,1 aus Probe ES, Mittelstütze aus Probe EW, Tiefe aus Probe ET.
 - **Phase 3:** Bohr-NC, Senk- und Taschen-Operation, CAM-Simulation der Aluvariante (siehe [Fräsbarkeit](#fräsbarkeit-mech-cha-004-mech-cha-005)).
 
 ## Parameterliste (neue Benutzerparameter)
@@ -461,7 +481,8 @@ Alle Skelett-Parameter sind abgeleitet (siehe `docs/skelett.md`). Neu in diesem 
 | `gp_mh_x` | `motor_flansch_x + gp_mh_dx` | −71,00 mm | abgeleitet: Lochreihe Motorhalter längs |
 | `gp_mh_dy` | `12 mm` | 12,00 mm | Lochbild Motorhalter: quer zur Motorachse +-, vorläufig (3 Löcher) |
 | `gp_db_x` | `achse_x + 29.5 mm` | 162,50 mm | Kopie Schnittstelle: Außenseite der Dämpferbrücken vorne/hinten (±), Vorderachse v8 `va_fs_x_v + va_db_dicke` = 162,5, Hinterachse v14 X −162,5; folgt `achse_x`, ändert sich eine Brücke, von Hand nachziehen (MECH-CHA-007) |
-| `gp_ende_db_abstand` | `akku_einsatz_d / 2 + gp_wand_min + 1 mm` | 4,20 mm | Lochreihe Rammschutz/Karosseriehalter: Mindestabstand Lochachse zur Dämpferbrücke = Gewindeeinsatz/2 + Wand + 1 mm Luft (Nutzerentscheidung 2026-11-13, MECH-CHA-007) |
+| `gp_ende_einsatz_d` | `4 mm` | 4,00 mm | Lochreihe Rammschutz/Karosseriehalter: Einsatzbohrung im Träger für den Mindestabstand zur Dämpferbrücke; fest, damit die Lochreihe X ±169,35 bleibt (Entscheidung 2026-12-31, Platten schon gedruckt) |
+| `gp_ende_db_abstand` | `gp_ende_einsatz_d / 2 + gp_wand_min + 1 mm` | 4,20 mm | Lochreihe Rammschutz/Karosseriehalter: Mindestabstand Lochachse zur Dämpferbrücke = Gewindeeinsatz/2 + Wand + 1 mm Luft (Nutzerentscheidung 2026-11-13, MECH-CHA-007) |
 | `gp_ende_loch_x` | `( gp_db_x + gp_ende_db_abstand + gp_ende_x - gp_rand ) / 2` | 169,35 mm | abgeleitet: Lochreihe Rammschutz und Karosseriehalter (±), mittig zwischen Brücke + `gp_ende_db_abstand` und Plattenende − `gp_rand` (gleiche Reserve zu beiden Grenzen, MECH-CHA-007) |
 | `gp_ende_loch_reserve` | `( gp_ende_x - gp_rand - gp_db_x - gp_ende_db_abstand ) / 2` | 2,65 mm | Prüfmaß: Reserve der Lochreihe zu beiden Grenzen (Brücke + 4,2 und Rand 5), muss ≥ 0 sein |
 | `gp_ramm_y` | `8 mm` | 8,00 mm | Lochbild Rammschutz vorne/hinten: quer +-, vorläufig |
@@ -470,8 +491,9 @@ Alle Skelett-Parameter sind abgeleitet (siehe `docs/skelett.md`). Neu in diesem 
 | `akku_anschlag_b` | `8 mm` | 8,00 mm | Akkuanschlag: Breite (Einsatz 4 mm + 2 x 2 mm Wand), vorläufig |
 | `akku_anschlag_h` | `10 mm` | 10,00 mm | Akkuanschlag: Höhe über der Grundplatte, vorläufig |
 | `akku_anschlag_r` | `1.5 mm` | 1,50 mm | Akkuanschlag: Kantenradius zum Akku (LiPo-Schutz, >= 1 mm) |
-| `akku_einsatz_d` | `4 mm` | 4,00 mm | Gewindeeinsatz M3 kurz: Bohrung, vorläufig (Vergleichsteil CNC Kitchen M3 kurz 4,0 mm), am Teil MP-JET 1903 messen |
-| `akku_einsatz_t` | `6 mm` | 6,00 mm | Gewindeeinsatz M3 kurz: Bohrtiefe, vorläufig (Einsatz ca. 3 mm + Platz für das Schraubenende), am Teil messen |
+| `akku_einsatz_d` | `4.1 mm` | 4,10 mm | Akkuanschläge: Bohrung Gewindeeinsatz M3 (ruthex RX-M3x5.7), Löcher senkrecht; 4,1 mm nach Passungsprobe ES (PETG, 2026-12-31, Nutzerentscheidung) |
+| `gp_ms_einsatz_d` | `4 mm` | 4,00 mm | Mittelstütze: Bohrung Gewindeeinsatz M3; Löcher liegen im Druck waagerecht (Teil auf der Seite), Wert aus Passungsprobe EW, bis dahin vorläufig 4,0 mm |
+| `akku_einsatz_t` | `6 mm` | 6,00 mm | Gewindeeinsatz M3 kurz: Bohrtiefe, vorläufig (Einsatz ca. 3 mm + Platz für das Schraubenende), am Teil messen. **Kommentar im Modell veraltet:** der ruthex-Einsatz ist 5,7 mm lang; Tiefe aus Probe ET, Kommentar dann nachziehen |
 | `akku_anschlag_l` | `60 mm` | 60,00 mm | Akkuanschlag links/rechts: Länge, vorläufig |
 | `akku_anschlag_dx` | `20 mm` | 20,00 mm | Akkuanschlag links/rechts: Lochabstand längs (3 Löcher, mittleres bei teilung_x im Stoß) |
 | `akku_anschlag_x` | `teilung_x` | 0,00 mm | Akkuanschlag links/rechts: Mitte längs = Stoß (mittleres Loch klemmt die Überlappung) |
@@ -549,4 +571,5 @@ Fotos: in `docs/images/` ablegen und hier einbinden.
 - **Fügespiel** (2026-10-31, Design-Version 11, Nutzerentscheidung nach Review 1): `stoss_spiel` 0,2 mm an den Stufenflächen der Druckteile, Randabstand dort ≥ 4,8 mm (Ausnahme MECH-CHA-008). Bild „Mit Skelett“ erneuert (Lenkhebel-Lagerbock rechts in neuer Lage), Detailbild Stoß ergänzt.
 - **Überstand 20 mm** (2026-11-13, Design-Version 12, Nutzerentscheidung aus der Umsetzung „Karosseriehalter und Rammschutz“): `gp_ueberstand` 15 → 20 mm, Lochreihe Rammschutz/Karosseriehalter von X ±164,5 (2,0 mm vor den Dämpferbrücken) nach X ±169,35 (6,85 mm). Platte 354 × 144 mm, Druckteile 191,8 × 144 mm, Druckmasse 251,6 g. Bilder oben/unten/iso/mit Skelett erneuert; das Detailbild Stoß und das Bild zum Parametertest stammen aus Version 11 bzw. 10.
 - **Fassung 3** (2026-12-28, Design-Version 13, Skelett v21, Nutzerentscheidungen 2026-12-28): Ableitung auf Skelett v21 (Messwerte des Bausatzes). Servohalter-Lochbild an die neue Servo-Lage (34,6 / −22,85; −12,85; 66,4 und 76,4 / −32,7), rechte Reihe mindestens 5 mm neben dem UBEC. Vorderer Akkuanschlag rechts neben das XT60 (74 / 5,6; 14,6), weil das XT60 jetzt am alten Ort liegt. Alle anderen 101 Lochmitten, die Fußflächen, Oberdeck, Mittelstütze und die hintere Plattenhälfte unverändert (`gp_rechts_vorne_x`, `ms_y_innen`, `lk_x_rechts` fest, `gp_mh_dx` 17,1 mm). Neue STL: Grundplatte vorne, Akkuanschlag vorne. Bilder oben/unten/iso/mit Skelett erneuert, Detailbild vorne neu.
+- **Einsatzbohrung nach Passungsprobe ES** (2026-12-31, Design-Version 15, Nutzerentscheidung): `akku_einsatz_d` 4,0 → 4,1 mm (nur Akkuanschläge), neue Parameter `gp_ms_einsatz_d` (Mittelstütze, bis zur Probe EW 4,0) und `gp_ende_einsatz_d` (Lochreihe Rammschutz/Karosseriehalter bleibt X ±169,35). Neue STL: die vier Akkuanschläge. Grundplatte, Oberdeck und Mittelstütze unverändert.
 - **Fassung 3, Review 1** (2026-12-28, Design-Version 14, nur Parameterkommentare, Geometrie und STL unverändert): Nutzerentscheidung, dass der vordere Akkubügel-Pfosten das Lochbild des vorderen Anschlags nutzt. Vorgaben an „Vorderachse Fassung 2“ (Kopien `va_lk_x_rechts`, `va_sh_y_aussen`, `va_fs_y`) und „Elektronikhalter“ (Pfosten bei Y ≥ 6,75 über Z 50,9, XT60 über dem Plattenrand vorne links) ergänzt, Prüfpunkt „Akku verdreht sich am vorderen Anschlag“ in der Probemontage, Randabstand der neuen Löcher gemessen, veraltete Kommentare korrigiert.
