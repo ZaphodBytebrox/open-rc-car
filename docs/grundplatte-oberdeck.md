@@ -27,6 +27,17 @@ Die Grundplatte trägt alle Baugruppen und legt deren **Lochbilder** fest (Schni
 
 *Fassung 3, von oben, Ausschnitt X ≈ −95…175 (vorne ist rechts, links ist oben; ohne Oberdeck). Servo (dunkelblau, rechts neben der Kardanwelle) mit dem neuen Servohalter-Lochbild: 2 Löcher hinter dem Servo, 2 rechts daneben zwischen Servo und UBEC. Der vordere Akkuanschlag (grün) steht rechts neben dem XT60 (rot, vor dem Akku).*
 
+## Einsatzbohrung Mittelstütze nach Passungsprobe EW (Version 16)
+
+Nutzerangabe 2026-12-31: Die Probe EW (Gewindeeinsatz waagerecht, ruthex RX-M3x5.7, PETG) ergibt dasselbe Maß wie die Probe ES: **4,1 mm**. `gp_ms_einsatz_d` 4,0 → **4,1 mm**. Damit haben alle 16 Einsatzbohrungen der Grundplatten-Baugruppe (Akkuanschläge 10, Mittelstütze 6) Ø 4,1. `gp_ende_einsatz_d` bleibt fest 4 mm (Lochreihe X ±169,35).
+
+**Gemessen in Version 16** (Prüfskript über die Zylinderflächen der Mittelstütze):
+- 6 Einsatzbohrungen Ø 4,100 mm (vorher 4,000), Volumen 13 888,28 → 13 865,4 mm³ (−22,9 mm³ = 6 × π/4 × (4,1² − 4,0²) × 6 mm).
+- Wand um die Einsätze min. **2,000 mm** (untere 4 Löcher), 2,950 mm (obere 2 Löcher); Soll ≥ 1,2 (MECH-CHA-013).
+- Zeitleiste: 85 Elemente, ohne Fehler und Warnungen. Alle anderen Körper unverändert (der Parameter wirkt nur auf die 6 Bohrungen der Mittelstütze).
+- STL: 0 offene Kanten, 13 869,1 mm³ (Tessellierung), 30 × 20 × 55,2 mm. STEP: 8 Körper, 16 Zylinder r 2,05.
+- Masse PETG (100 % Füllung): 17,6 g wie bisher.
+
 ## Einsatzbohrung nach Passungsprobe ES (Version 15)
 
 Nutzerentscheidung 2026-12-31: Die Probe ES (`docs/passungsproben.md`) mit dem Einsatz ruthex RX-M3x5.7 in PETG ergab: Ø 3,8 und 3,9 gehen nicht, 4,0 setzt bündig und gerade, gewählt wird **4,1 mm** (weniger Wulst und Druck auf die dünne Wand).
@@ -34,7 +45,7 @@ Nutzerentscheidung 2026-12-31: Die Probe ES (`docs/passungsproben.md`) mit dem E
 | Parameter | vorher | jetzt | betrifft |
 |---|---|---|---|
 | `akku_einsatz_d` | 4 mm | **4.1 mm** | Bohrung der 10 Einsätze in den vier Akkuanschlägen (senkrecht gedruckt, Probe ES) |
-| `gp_ms_einsatz_d` (neu) | (`akku_einsatz_d`) | **4 mm**, vorläufig | 6 Einsätze der Mittelstütze. Sie liegt beim Druck auf der Seite, ihre Löcher liegen also waagerecht: Wert kommt aus der Probe **EW**, bis dahin 4,0 mm |
+| `gp_ms_einsatz_d` (neu) | (`akku_einsatz_d`) | **4 mm**, vorläufig (seit Version 16: 4,1 mm) | 6 Einsätze der Mittelstütze. Sie liegt beim Druck auf der Seite, ihre Löcher liegen also waagerecht: Wert kommt aus der Probe **EW**, bis dahin 4,0 mm |
 | `gp_ende_einsatz_d` (neu) | (`akku_einsatz_d`) | **4 mm**, fest | Einsatz im Rammschutz-Träger für den Mindestabstand der Lochreihe zur Dämpferbrücke (`gp_ende_db_abstand`). Fest, damit die Lochreihe bei X ±169,35 bleibt: mit 4,1 wäre sie um 0,025 mm gewandert, und die schon gedruckten Plattenhälften hätten nicht mehr dem Modell entsprochen. Der Träger selbst bekommt seinen Wert (`kr_einsatz_d`) im Folge-PR aus der Probe EW; dort `kr_gp_ende_db_abstand` an einen festen Wert 4 mm koppeln, sonst wandert die Kopie der Lochreihe im Karosseriehalter mit (Review 1) |
 
 **Gemessen in Version 15** (Prüfskript über die Zylinderflächen):
@@ -304,7 +315,7 @@ Befestigungspunkt ist das **Lochbild Motorhalter** (3 × M3): Die Zahnradabdecku
 | Grundplatte hinten | Unterseite (Z 25) auf dem Bett | 191,8 × 144 mm | keine | Senkungen öffnen sich zum Bett, Kegelwand 45°. Die Stufe im Stoß zeigt nach oben. |
 | Grundplatte vorne | **kopfüber**, Oberseite (Z 29) auf dem Bett | 191,8 × 144 mm | keine | Nur so liegt die obere Lage im Stoß auf dem Bett. STL liegt in Fahrzeuglage: im Slicer um 180° um X oder Y drehen. |
 | Oberdeck | flach | 244 × 41 mm | keine | |
-| Mittelstütze | auf einer Seitenfläche (Y-Fläche) | 30 × 55,2 mm, 20 hoch | keine | Profil liegt flach, die 6 Einsatzlöcher Ø 4 × 6 mm liegen waagerecht und werden überbrückt (Scheitel hängt leicht durch). Nach dem Druck die Löcher prüfen und bei Bedarf mit 4-mm-Bohrer nachziehen, Einsätze gerade einsetzen. Eine Tropfenform der Löcher ist nicht umgesetzt (Review 1, Hinweis). STL im Slicer um 90° um X drehen. |
+| Mittelstütze | auf einer Seitenfläche (Y-Fläche) | 30 × 55,2 mm, 20 hoch | keine | Profil liegt flach, die 6 Einsatzlöcher Ø 4,1 × 6 mm liegen waagerecht und werden überbrückt (Scheitel hängt leicht durch; Maß aus der Probe EW). Nach dem Druck die Löcher prüfen und bei Bedarf mit 4,1-mm-Bohrer (oder 4,0) nachziehen, Einsätze gerade einsetzen. Eine Tropfenform der Löcher ist nicht umgesetzt (Review 1, Hinweis). STL im Slicer um 90° um X drehen. |
 | Akkuanschläge | Auflagefläche auf dem Bett | | keine | Sacklöcher Ø 4 mm offen zum Bett. Einsätze von unten einschmelzen und danach die Planlage prüfen. |
 
 - Druckbett 256 × 256 mm: Das längste Teil ist das Oberdeck mit 244 mm, die Plattenhälften haben 191,8 × 144 mm. Geprüft an den STL-Dateien (Hüllquader wie in der Tabelle [Ergebnis](#ergebnis)). Ein Slicer ist auf diesem Rechner nicht installiert; die Slicer-Prüfung (im Bauraum, keine Stützen) macht der Nutzer bei der Probemontage.
@@ -319,7 +330,7 @@ Befestigungspunkt ist das **Lochbild Motorhalter** (3 × M3): Die Zahnradabdecku
 - Bohrungen Ø 3,2 mm, das sind +0,2 mm auf M3.
 - Fügespiel am Stoß: 0,2 mm je Stufe (`stoss_spiel`), nur in X. Elefantenfuß an der Bettseite trotzdem klein halten (erste Lage nicht zu stark gequetscht), sonst die Unterkante der Zungen leicht entgraten. Bei einem anderen Drucker oder Material lässt sich das Spiel über `stoss_spiel` anpassen; jedes 0,1 mm mehr verringert den Randabstand an den Stufen um 0,1 mm (Grenze 4,8 mm laut MECH-CHA-008, also ohne Rückfrage nicht über 0,2 mm).
 - Material: PETG für die Probemontage, Prusament PC für das fertige Modell. Die Geometrie gilt für beide.
-- Gewindeeinsätze M3 (Pos. 30, ruthex RX-M3x5.7): Bohrung der Akkuanschläge **Ø 4,1 × 6 mm** nach der Passungsprobe ES (PETG, 2026-12-31). Mittelstütze vorläufig Ø 4,0 (`gp_ms_einsatz_d`), Wert aus der Probe EW. Außendurchmesser und Länge des Einsatzes noch nachmessen; die Tiefe 6 mm prüft die Probe ET.
+- Gewindeeinsätze M3 (Pos. 30, ruthex RX-M3x5.7): Bohrung der Akkuanschläge **Ø 4,1 × 6 mm** nach der Passungsprobe ES (PETG, 2026-12-31). Mittelstütze ebenfalls **Ø 4,1 × 6 mm** nach der Probe EW (`gp_ms_einsatz_d`, Version 16). Außendurchmesser und Länge des Einsatzes noch nachmessen; die Tiefe 6 mm prüft die Probe ET.
 
 ## Interferenz und Abstände
 
@@ -428,7 +439,7 @@ Vier durchgehende Taschen an den Achsen zwischen den Querlenkerböcken jeder Sei
   | Vorderachse `va_fs_y` (Review 1) | 22,36 → ≈ 20,38 mm mit v21 | kein Loch in der Grundplatte | nur Hinweis |
 
   Die Kommentare der Kopien nennen noch „Grundplatte v11/v12“, auch in den aktuellen Ständen Hinterachse v17 und Mittelantrieb v21 („Grundplatte v12“); die Werte gelten unverändert für Version 13/14. Beim nächsten Bearbeiten dieser Baugruppen nachziehen.
-- **Messpunkte:** Gewindeeinsatz ruthex RX-M3x5.7 (Außen-Ø, Länge); Bohrung der Akkuanschläge 4,1 aus Probe ES, Mittelstütze aus Probe EW, Tiefe aus Probe ET.
+- **Messpunkte:** Gewindeeinsatz ruthex RX-M3x5.7 (Außen-Ø, Länge); Bohrung der Akkuanschläge 4,1 aus Probe ES, Mittelstütze 4,1 aus Probe EW, Tiefe aus Probe ET.
 - **Phase 3:** Bohr-NC, Senk- und Taschen-Operation, CAM-Simulation der Aluvariante (siehe [Fräsbarkeit](#fräsbarkeit-mech-cha-004-mech-cha-005)).
 
 ## Parameterliste (neue Benutzerparameter)
@@ -492,7 +503,7 @@ Alle Skelett-Parameter sind abgeleitet (siehe `docs/skelett.md`). Neu in diesem 
 | `akku_anschlag_h` | `10 mm` | 10,00 mm | Akkuanschlag: Höhe über der Grundplatte, vorläufig |
 | `akku_anschlag_r` | `1.5 mm` | 1,50 mm | Akkuanschlag: Kantenradius zum Akku (LiPo-Schutz, >= 1 mm) |
 | `akku_einsatz_d` | `4.1 mm` | 4,10 mm | Akkuanschläge: Bohrung Gewindeeinsatz M3 (ruthex RX-M3x5.7), Löcher senkrecht; 4,1 mm nach Passungsprobe ES (PETG, 2026-12-31, Nutzerentscheidung) |
-| `gp_ms_einsatz_d` | `4 mm` | 4,00 mm | Mittelstütze: Bohrung Gewindeeinsatz M3; Löcher liegen im Druck waagerecht (Teil auf der Seite), Wert aus Passungsprobe EW, bis dahin vorläufig 4,0 mm |
+| `gp_ms_einsatz_d` | `4.1 mm` | 4,10 mm | Mittelstütze: Bohrung Gewindeeinsatz M3 (ruthex RX-M3x5.7); Löcher liegen im Druck waagerecht, 4,1 mm nach Passungsprobe EW (PETG, 2026-12-31) |
 | `akku_einsatz_t` | `6 mm` | 6,00 mm | Gewindeeinsatz M3 kurz: Bohrtiefe, vorläufig (Einsatz ca. 3 mm + Platz für das Schraubenende), am Teil messen. **Kommentar im Modell veraltet:** der ruthex-Einsatz ist 5,7 mm lang; Tiefe aus Probe ET, Kommentar dann nachziehen |
 | `akku_anschlag_l` | `60 mm` | 60,00 mm | Akkuanschlag links/rechts: Länge, vorläufig |
 | `akku_anschlag_dx` | `20 mm` | 20,00 mm | Akkuanschlag links/rechts: Lochabstand längs (3 Löcher, mittleres bei teilung_x im Stoß) |
@@ -572,4 +583,5 @@ Fotos: in `docs/images/` ablegen und hier einbinden.
 - **Überstand 20 mm** (2026-11-13, Design-Version 12, Nutzerentscheidung aus der Umsetzung „Karosseriehalter und Rammschutz“): `gp_ueberstand` 15 → 20 mm, Lochreihe Rammschutz/Karosseriehalter von X ±164,5 (2,0 mm vor den Dämpferbrücken) nach X ±169,35 (6,85 mm). Platte 354 × 144 mm, Druckteile 191,8 × 144 mm, Druckmasse 251,6 g. Bilder oben/unten/iso/mit Skelett erneuert; das Detailbild Stoß und das Bild zum Parametertest stammen aus Version 11 bzw. 10.
 - **Fassung 3** (2026-12-28, Design-Version 13, Skelett v21, Nutzerentscheidungen 2026-12-28): Ableitung auf Skelett v21 (Messwerte des Bausatzes). Servohalter-Lochbild an die neue Servo-Lage (34,6 / −22,85; −12,85; 66,4 und 76,4 / −32,7), rechte Reihe mindestens 5 mm neben dem UBEC. Vorderer Akkuanschlag rechts neben das XT60 (74 / 5,6; 14,6), weil das XT60 jetzt am alten Ort liegt. Alle anderen 101 Lochmitten, die Fußflächen, Oberdeck, Mittelstütze und die hintere Plattenhälfte unverändert (`gp_rechts_vorne_x`, `ms_y_innen`, `lk_x_rechts` fest, `gp_mh_dx` 17,1 mm). Neue STL: Grundplatte vorne, Akkuanschlag vorne. Bilder oben/unten/iso/mit Skelett erneuert, Detailbild vorne neu.
 - **Einsatzbohrung nach Passungsprobe ES** (2026-12-31, Design-Version 15, Nutzerentscheidung): `akku_einsatz_d` 4,0 → 4,1 mm (nur Akkuanschläge), neue Parameter `gp_ms_einsatz_d` (Mittelstütze, bis zur Probe EW 4,0) und `gp_ende_einsatz_d` (Lochreihe Rammschutz/Karosseriehalter bleibt X ±169,35). Neue STL: die vier Akkuanschläge. Grundplatte, Oberdeck und Mittelstütze unverändert.
+- **Einsatzbohrung Mittelstütze nach Passungsprobe EW** (2026-12-31, Design-Version 16, Nutzerangabe): `gp_ms_einsatz_d` 4,0 → 4,1 mm. Neue STL: Mittelstütze. Grundplatte, Oberdeck und Akkuanschläge unverändert.
 - **Fassung 3, Review 1** (2026-12-28, Design-Version 14, nur Parameterkommentare, Geometrie und STL unverändert): Nutzerentscheidung, dass der vordere Akkubügel-Pfosten das Lochbild des vorderen Anschlags nutzt. Vorgaben an „Vorderachse Fassung 2“ (Kopien `va_lk_x_rechts`, `va_sh_y_aussen`, `va_fs_y`) und „Elektronikhalter“ (Pfosten bei Y ≥ 6,75 über Z 50,9, XT60 über dem Plattenrand vorne links) ergänzt, Prüfpunkt „Akku verdreht sich am vorderen Anschlag“ in der Probemontage, Randabstand der neuen Löcher gemessen, veraltete Kommentare korrigiert.
