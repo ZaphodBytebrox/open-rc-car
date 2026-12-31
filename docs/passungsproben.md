@@ -131,14 +131,14 @@ Slicer und Einstellungen (je Material eintragen):
 | Drucker / Slicer | | |
 | Schicht / Düse / Perimeter / Füllung | 0,2 / 0,4 / | 0,2 / 0,4 / |
 | Druckzeit laut Slicer (alle Proben) | | |
-| Datum | MS, ES: 2026-12-31 | |
+| Datum | MS, ES, EW: 2026-12-31 | |
 
 Ergebnis je Stufe (Messwert in mm, Bewertung: − zu stramm, ✓ passt, + zu lose):
 
 | Leiste | Stufe 1 | Stufe 2 | Stufe 3 | Stufe 4 | Stufe 5 | gewählt PETG | gewählt PC | → Parameter (Folge-PR) |
 |---|---|---|---|---|---|---|---|---|
 | ES Ø | 3,8: − | 3,9: − | 4,0: ✓ | 4,1: ✓ | 4,2: | **4,1** | | `akku_einsatz_d` (Akkuanschläge; übernommen 2026-12-31, Grundplatte Version 15), `va_einsatz_d` für Lenkung (Lagerböcke, Umlenkhebel, Servohalter, Servo-Saver-Nabe) |
-| EW Ø | 3,8: | 3,9: | 4,0: | 4,1: | 4,2: | | | `gp_ms_einsatz_d` (Mittelstütze), `ha_einsatz_d` (Getriebehälften, Lagerbock E2, Querlenkerböcke, Querlenker), `va_einsatz_d` für Vorderachse (Frontschott, Querlenkerböcke, Querlenker, Achsschenkel), `kr_einsatz_d` (Träger, Pfosten) |
+| EW Ø | 3,8: | 3,9: | 4,0: | 4,1: ✓ | 4,2: | **4,1** | | `gp_ms_einsatz_d` (Mittelstütze; übernommen 2026-12-31, Grundplatte Version 16), `ha_einsatz_d` (Getriebehälften, Lagerbock E2, Querlenkerböcke, Querlenker), `va_einsatz_d` für Vorderachse (Frontschott, Querlenkerböcke, Querlenker, Achsschenkel), `kr_einsatz_d` (Träger, Pfosten) |
 | ET Tiefe | 5,6: | 5,8: | 6,0: | 6,2: | 6,4: | | | `*_einsatz_t` |
 | MS Ø | 3,0: | 3,1: ✓ | 3,2: | 3,3: | 3,4: | 3,1 (Grundplatte bleibt 3,2, Entscheidung 2026-12-31) | | `gp_/ha_/va_bohrung`, `kr_bohrung` |
 | MW Ø | 3,0: | 3,1: | 3,2: | 3,3: | 3,4: | | | wie MS (waagerechte Bohrungen) |
@@ -156,7 +156,8 @@ Ein Parameter wird teils aus mehreren Leisten gespeist (z. B. `ha_lager_spiel` a
 
 Bemerkungen zu den Ergebnissen:
 - **MS (PETG):** Die Schraube geht in Stufe 3,1 ohne Drehen durch; Stufe 3,0 ist nicht geprüft. Ob der Drucker Löcher größer oder kleiner macht, lässt sich daraus nicht ableiten (die Schraube ist real etwa 2,9 mm; ES spricht eher für maßhaltige oder leicht kleinere Löcher). Erst mit Messwerten der Bohrungen (Bohrerschäfte) auf andere Passungen übertragen. Die Grundplatte bleibt bei 3,2 (Durchgangsloch mit Senkung, Lochbild wie die Aluvariante, schon gedruckt).
-- **ES (PETG, Einsatz ruthex RX-M3x5.7):** 3,8 und 3,9 gehen nicht hinein. 4,0 setzt gerade und bündig ein, kaum Wulst. 4,1 setzt ebenfalls ein (Foto), Halt beim Anziehen noch ungeprüft; 4,2 nicht bewertet. Gewählt hat der Nutzer **4,1** (weniger Druck auf die 1,2-mm-Wand); die Schraubenprobe (Anziehen ohne Mitdrehen) ist bei 4,1 noch zu bestätigen.
+- **ES (PETG, Einsatz ruthex RX-M3x5.7):** 3,8 und 3,9 gehen nicht hinein. 4,0 setzt gerade und bündig ein, kaum Wulst. 4,1 setzt ebenfalls ein (Foto), Halt beim Anziehen noch ungeprüft; 4,2 nicht bewertet. Gewählt hat der Nutzer **4,1** (weniger Druck auf die 1,2-mm-Wand); die Schraubenprobe (Anziehen ohne Mitdrehen) bei 4,1 hat der Nutzer bestätigt (Nutzerangabe 2026-12-31 nach dem Merge von PR #25: „Schraubenprobe passt.“).
+- **EW (PETG, Einsatz ruthex RX-M3x5.7):** Nutzerangabe „beim EW sind es auch 4,1“: waagerecht dasselbe Maß wie senkrecht. Einzelbewertungen der übrigen Stufen und die Schraubenprobe sind nicht gemeldet. Übernommen für die Mittelstütze (`gp_ms_einsatz_d`, Grundplatte Version 16); die übrigen Baugruppen (`ha_`, `va_`, `kr_einsatz_d`) folgen in eigenen PRs.
 - **ET vor dem Druck anpassen:** Die Leiste prüft Tiefe 5,6…6,4 bei Ø 4,0; der ruthex-Einsatz ist 5,7 mm lang (bei 6,0 bleiben nur 0,3 mm unter dem Einsatz). Vor dem Druck `pas_et_tstart` erhöhen und den Ø auf 4,1 setzen (eigener Folge-PR der Passungsproben). Die Wand der Lenkungsteile mit genau 1,2 mm (Servohalter, Lagerböcke, Saver-Nabe) wird mit 4,1 dünner (1,15 mm): im Folge-PR der Vorderachse die Teile anpassen.
 
 Gemessene Zukaufteile (nach Lieferung): Gewindeeinsatz (ruthex RX-M3x5.7) Außen-Ø / Länge: … ; Lager 5x11 / 8x12 / 5x8 Außen-Ø: … ; Stift Ø: … ; Kingpin-Bund Ø: …
